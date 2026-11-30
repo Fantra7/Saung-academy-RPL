@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict 2wH9Qkogtp2FEHGRQKjYOmcp1cdUkb6Vhhf6qmuEishcR64qmoBTdlX3V3i2gcr
+\restrict NUOIcAkTqITsmz5Kuq7N5pYCIEFQEiFnkmZN5lVz0kjvR5u7P7BmXohiIr0RGVw
 
 -- Dumped from database version 18.7
 -- Dumped by pg_dump version 18.7
@@ -353,6 +353,53 @@ ALTER SEQUENCE public.jobs_id_seq OWNED BY public.jobs.id;
 
 
 --
+-- Name: mentor_payrolls; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.mentor_payrolls (
+    id bigint NOT NULL,
+    slip_code character varying(255) NOT NULL,
+    mentor_id bigint NOT NULL,
+    period_label character varying(255) NOT NULL,
+    total_sessions integer DEFAULT 0 NOT NULL,
+    rate_per_session bigint DEFAULT '75000'::bigint NOT NULL,
+    base_amount bigint DEFAULT '0'::bigint NOT NULL,
+    bonus_amount bigint DEFAULT '0'::bigint NOT NULL,
+    deduction_amount bigint DEFAULT '0'::bigint NOT NULL,
+    net_amount bigint DEFAULT '0'::bigint NOT NULL,
+    bank_name character varying(255),
+    account_number character varying(255),
+    account_holder character varying(255),
+    status character varying(255) DEFAULT 'ready'::character varying NOT NULL,
+    disbursed_at timestamp(0) without time zone,
+    disbursement_reference character varying(255),
+    disbursed_by bigint,
+    notes text,
+    created_at timestamp(0) without time zone,
+    updated_at timestamp(0) without time zone
+);
+
+
+--
+-- Name: mentor_payrolls_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.mentor_payrolls_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: mentor_payrolls_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.mentor_payrolls_id_seq OWNED BY public.mentor_payrolls.id;
+
+
+--
 -- Name: mentors; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -467,6 +514,53 @@ CREATE TABLE public.password_reset_tokens (
     token character varying(255) NOT NULL,
     created_at timestamp(0) without time zone
 );
+
+
+--
+-- Name: payments; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.payments (
+    id bigint NOT NULL,
+    invoice_code character varying(255) NOT NULL,
+    enrollment_id bigint,
+    student_id bigint NOT NULL,
+    guardian_id bigint,
+    course_id bigint NOT NULL,
+    billing_period character varying(255) NOT NULL,
+    sessions_count integer DEFAULT 4 NOT NULL,
+    amount bigint NOT NULL,
+    payment_method character varying(255),
+    sender_name character varying(255),
+    proof_reference character varying(255),
+    proof_image character varying(255),
+    status character varying(255) DEFAULT 'unpaid'::character varying NOT NULL,
+    paid_at timestamp(0) without time zone,
+    verified_by bigint,
+    verified_at timestamp(0) without time zone,
+    admin_note text,
+    created_at timestamp(0) without time zone,
+    updated_at timestamp(0) without time zone
+);
+
+
+--
+-- Name: payments_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.payments_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: payments_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.payments_id_seq OWNED BY public.payments.id;
 
 
 --
@@ -724,6 +818,13 @@ ALTER TABLE ONLY public.jobs ALTER COLUMN id SET DEFAULT nextval('public.jobs_id
 
 
 --
+-- Name: mentor_payrolls id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.mentor_payrolls ALTER COLUMN id SET DEFAULT nextval('public.mentor_payrolls_id_seq'::regclass);
+
+
+--
 -- Name: mentors id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -742,6 +843,13 @@ ALTER TABLE ONLY public.migrations ALTER COLUMN id SET DEFAULT nextval('public.m
 --
 
 ALTER TABLE ONLY public.notifications ALTER COLUMN id SET DEFAULT nextval('public.notifications_id_seq'::regclass);
+
+
+--
+-- Name: payments id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.payments ALTER COLUMN id SET DEFAULT nextval('public.payments_id_seq'::regclass);
 
 
 --
@@ -885,6 +993,17 @@ COPY public.jobs (id, queue, payload, attempts, reserved_at, available_at, creat
 
 
 --
+-- Data for Name: mentor_payrolls; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+COPY public.mentor_payrolls (id, slip_code, mentor_id, period_label, total_sessions, rate_per_session, base_amount, bonus_amount, deduction_amount, net_amount, bank_name, account_number, account_holder, status, disbursed_at, disbursement_reference, disbursed_by, notes, created_at, updated_at) FROM stdin;
+1	SLP-202610-0001	1	Oktober 2026	12	75000	900000	100000	0	1000000	Transfer Bank BCA	7310-4829-11	Budi Santoso, S.Pd.	disbursed	2026-11-20 17:56:39	PAYOUT-BCA-77412	1	\N	2026-11-30 17:56:39	2026-11-30 17:56:39
+2	SLP-202611-0001	1	November 2026	8	75000	600000	50000	0	650000	Transfer Bank BCA	7310-4829-11	Budi Santoso, S.Pd.	ready	\N	\N	\N	\N	2026-11-30 17:56:39	2026-11-30 17:56:39
+3	SLP-202611-0002	2	November 2026	8	75000	600000	50000	0	650000	Transfer Bank BCA	7310-4829-11	Siti Rahma, S.Kom.	ready	\N	\N	\N	\N	2026-11-30 17:56:39	2026-11-30 17:56:39
+\.
+
+
+--
 -- Data for Name: mentors; Type: TABLE DATA; Schema: public; Owner: -
 --
 
@@ -915,6 +1034,8 @@ COPY public.migrations (id, migration, batch) FROM stdin;
 14	2026_11_29_100011_create_notifications_table	1
 15	2026_11_29_200001_create_session_notes_table	2
 16	2026_11_30_000001_add_student_role_and_user_id_to_students	3
+17	2026_11_30_000002_create_payments_table	4
+18	2026_11_30_000003_create_mentor_payrolls_table	4
 \.
 
 
@@ -937,6 +1058,17 @@ COPY public.password_reset_tokens (email, token, created_at) FROM stdin;
 
 
 --
+-- Data for Name: payments; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+COPY public.payments (id, invoice_code, enrollment_id, student_id, guardian_id, course_id, billing_period, sessions_count, amount, payment_method, sender_name, proof_reference, proof_image, status, paid_at, verified_by, verified_at, admin_note, created_at, updated_at) FROM stdin;
+1	INV-202611-0001	1	1	1	1	November 2026	4	400000	Transfer Bank BCA	Hendra Wijaya	TRX-BCA-9928174	\N	paid	2026-11-27 17:56:38	1	2026-11-28 17:56:38	\N	2026-11-30 17:56:38	2026-11-30 17:56:38
+2	INV-202611-0002	2	2	1	2	November 2026	4	240000	QRIS Saung Academy	Hendra Wijaya	QRIS-202611-4410	\N	pending_verification	2026-11-30 12:56:39	\N	\N	\N	2026-11-30 17:56:39	2026-11-30 17:56:39
+3	INV-202611-0003	3	3	2	3	November 2026	4	300000	\N	\N	\N	\N	unpaid	\N	\N	\N	\N	2026-11-30 17:56:39	2026-11-30 17:56:39
+\.
+
+
+--
 -- Data for Name: session_notes; Type: TABLE DATA; Schema: public; Owner: -
 --
 
@@ -952,12 +1084,8 @@ COPY public.session_notes (id, class_session_id, student_id, mentor_id, materi_d
 --
 
 COPY public.sessions (id, user_id, ip_address, user_agent, payload, last_activity) FROM stdin;
-FkOEjpdouvPkKMHPFeH7KRixD9trnqROb6UiQgaA	1	127.0.0.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.148.0 Chrome/150.0.7871.250 Electron/43.8.10 Safari/537.36	eyJfdG9rZW4iOiJPVDhPcnpkUWxLeUdhNHhIUVhnV3ZoUU14WXVYYkhCdndvcDlGY2RlIiwiX2ZsYXNoIjp7Im5ldyI6W10sIm9sZCI6W119LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDBcL2FkbWluXC9jb3Vyc2VzIiwicm91dGUiOiJhZG1pbi5jb3Vyc2VzLmluZGV4In0sImxvZ2luX3dlYl81OWJhMzZhZGRjMmIyZjk0MDE1ODBmMDE0YzdmNThlYTRlMzA5ODlkIjoxLCJwYXNzd29yZF9oYXNoX3dlYiI6Ijg5OWQ4ZGFmOTk3ODgxYzYxYzMyMWE5YWQ1MTQ0N2QwMTU2MzZhMThkNjcwMzU1Mjg1NzZmZTg5NDk4ZTU1ZGUifQ==	1796005476
 9WafDVzwpQkBZi48YbmAP2Xk26LmNgW7SFDoGpc7	\N	127.0.0.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.148.0 Chrome/150.0.7871.250 Electron/43.8.10 Safari/537.36	eyJfdG9rZW4iOiJYT0FSSG5RSDRkeGpHWElJOUJpSDZlbk9ZNnY1akM3dzNtVkVyT3FqIiwidXJsIjp7ImludGVuZGVkIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDBcL2FkbWluXC9jb3Vyc2VzIn0sIl9wcmV2aW91cyI6eyJ1cmwiOiJodHRwOlwvXC8xMjcuMC4wLjE6ODAwMFwvbG9naW4iLCJyb3V0ZSI6ImxvZ2luIn0sIl9mbGFzaCI6eyJvbGQiOltdLCJuZXciOltdfX0=	1796034485
-qiqwPLq7rAiGYyuD80x8Igrc34gWG1SzIhjFMkNt	\N	127.0.0.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36	eyJfdG9rZW4iOiJ3THJMakR1TFZqWEpEWDAxRTB0Z3E3MTdublhtVTNOaGY0Z3ZMdUZTIiwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cLzEyNy4wLjAuMTo4MDAwXC9sb2dpbiIsInJvdXRlIjoibG9naW4ifSwiX2ZsYXNoIjp7Im9sZCI6W10sIm5ldyI6W119fQ==	1796034556
-kzqGlUN5tTSlwi9wH59zBfdTyAWxFu3Pz9Lc8r37	1	127.0.0.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36	eyJfdG9rZW4iOiJ6Q3RuRkJtODY5enI4eWk1bGhtSWdNSW5weTF6RzNyNVNDTFdsZnpJIiwiX2ZsYXNoIjp7Im5ldyI6W10sIm9sZCI6W119LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDBcL2FkbWluXC9yZXBvcnRzIiwicm91dGUiOiJhZG1pbi5yZXBvcnRzLmluZGV4In0sImxvZ2luX3dlYl81OWJhMzZhZGRjMmIyZjk0MDE1ODBmMDE0YzdmNThlYTRlMzA5ODlkIjoxLCJwYXNzd29yZF9oYXNoX3dlYiI6Ijg5OWQ4ZGFmOTk3ODgxYzYxYzMyMWE5YWQ1MTQ0N2QwMTU2MzZhMThkNjcwMzU1Mjg1NzZmZTg5NDk4ZTU1ZGUifQ==	1795965852
-uY4cONVKNtCPLAZWL2O8VidfHuceEgxh8Mswwe4H	4	127.0.0.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36	eyJfdG9rZW4iOiJhRzFyNXBkUHI0dTR5cU1yS2dLZ2lCY0NueTNqS0ZSQ1NraTZPRkVvIiwiX2ZsYXNoIjp7Im5ldyI6W10sIm9sZCI6W119LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDBcL3BhcmVudFwvbGl2ZS1zdGF0dXMiLCJyb3V0ZSI6InBhcmVudC5saXZlLXN0YXR1cyJ9LCJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI6NCwicGFzc3dvcmRfaGFzaF93ZWIiOiI2Y2Y4ZTA1NDY4ZmRkNTY1NDQzNjQ3MTkxOWQ5NDEyNjY2NjljMmUzYmM2Mzc2MDE5ZmFjZTIxZDhkMmM2MzQ4In0=	1796001858
-t7zsIvd69LXC00MVvhQ7yQfJc9CtWLrfLcckV7Vv	\N	127.0.0.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36	eyJfdG9rZW4iOiJsbHpXMllMSFhpWURJN3E4NjFFNVJnUHRYbEFrVFh0NlVOQzdqUFJXIiwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cLzEyNy4wLjAuMTo4MDAwIiwicm91dGUiOiJob21lIn0sIl9mbGFzaCI6eyJvbGQiOltdLCJuZXciOltdfX0=	1796001868
+9qN6dNr0QkQ7tbYV2QsAvklVG2R0oBgQk9lJ8QHR	1	127.0.0.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36	eyJfdG9rZW4iOiJDaTlDdlpDTWsxazQxRFVsOElBSUU0cm5hV05EUkZGVHFJbXV2b3UyIiwiX2ZsYXNoIjp7Im5ldyI6W10sIm9sZCI6W119LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDBcL2FkbWluXC9yZXBvcnRzIiwicm91dGUiOiJhZG1pbi5yZXBvcnRzLmluZGV4In0sImxvZ2luX3dlYl81OWJhMzZhZGRjMmIyZjk0MDE1ODBmMDE0YzdmNThlYTRlMzA5ODlkIjoxLCJwYXNzd29yZF9oYXNoX3dlYiI6ImZkZWY5N2JhYjczMjI1MGFiMDI1MzM4ODZiYWQ5ZWEwZGViNDA3ZTM5MTMwYjAxMWE5NWYyNzAyMmU2YjJmMDcifQ==	1796035321
 \.
 
 
@@ -1004,10 +1132,10 @@ COPY public.users (id, name, email, email_verified_at, password, role, phone, av
 4	Hendra Wijaya	ortu@saungacademy.id	2026-11-29 21:16:38	$2y$12$xCtC1.d4qNOLLLy68DsZZ.keRNuRQ/QaThBvANOiiJ2uxQAvAUX7.	parent	081400000001	\N	\N	2026-11-29 21:16:38	2026-11-30 17:37:41	\N
 5	Rina Marlina	ortu2@saungacademy.id	2026-11-29 21:16:38	$2y$12$9rK1a6IYF9QDpQkU8r43w.yRxAHiNG2s3eUCVEyFSRDLD7vVbTLT6	parent	081400000002	\N	\N	2026-11-29 21:16:38	2026-11-30 17:37:41	\N
 1	Admin Saung	admin@saungacademy.id	2026-11-29 21:16:37	$2y$12$0qFQO14pUqWOaLiPHh//J.sB9DG35dJXwlwFksdX0Y1Xfwshnh1RS	admin	081200000001	\N	7YqyqqOH4eq13t4rnJElC7f1yhgVlBUflHdLJy0c6t0TMJ74Dpx8U7fnoVMV	2026-11-29 21:16:37	2026-11-30 17:37:41	\N
-7	Ahmad Fauzan Wijaya	siswa@saungacademy.id	\N	$2y$12$pV.jnO9Lc1PhjXJAj3/MSOixHfvDhzFY5JJ1CcjUk8G2Io3pKpoB.	student	\N	\N	\N	2026-11-30 09:18:41	2026-11-30 17:37:42	\N
 8	Nabila Putri Wijaya	2026002@saungacademy.id	\N	$2y$12$7mJ4J73sVoTBgshmK/nWoeuv.AtL9Z2CdQjz4FqRelFrQq5d.r47S	student	\N	\N	\N	2026-11-30 09:18:41	2026-11-30 17:37:42	\N
 9	Rizky Aditya Pratama	2026003@saungacademy.id	\N	$2y$12$sIM3AK4/s2RIURdGvggoC.TfU9WLwLKGe7ZP0lvg9PwpVkmCvaZTy	student	\N	\N	\N	2026-11-30 09:18:42	2026-11-30 17:37:42	\N
 2	Pak Budi Santoso	mentor@saungacademy.id	2026-11-29 21:16:37	$2y$12$TMeqUEzjiANAbojRWpTn..Pykzu0Hjs00luNxqm1w03Em2fryS0C.	mentor	081300000001	\N	RHWNt02u5wO2MqY5NsY9N1NO5LWfmt9QHS2oXSSSwkDyfLwpbV1koVFrAT0D	2026-11-29 21:16:37	2026-11-30 17:37:42	\N
+7	Ahmad Fauzan Wijaya	siswa@saungacademy.id	\N	$2y$12$pV.jnO9Lc1PhjXJAj3/MSOixHfvDhzFY5JJ1CcjUk8G2Io3pKpoB.	student	\N	\N	6PUt2unjqdc2K993Srq1P4MONSbZ7AhyZKcV0tpknQVlTD7W036D4Ua3CIxQ	2026-11-30 09:18:41	2026-11-30 17:37:42	\N
 \.
 
 
@@ -1068,6 +1196,13 @@ SELECT pg_catalog.setval('public.jobs_id_seq', 1, false);
 
 
 --
+-- Name: mentor_payrolls_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+--
+
+SELECT pg_catalog.setval('public.mentor_payrolls_id_seq', 3, true);
+
+
+--
 -- Name: mentors_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
@@ -1078,7 +1213,7 @@ SELECT pg_catalog.setval('public.mentors_id_seq', 2, true);
 -- Name: migrations_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.migrations_id_seq', 16, true);
+SELECT pg_catalog.setval('public.migrations_id_seq', 18, true);
 
 
 --
@@ -1086,6 +1221,13 @@ SELECT pg_catalog.setval('public.migrations_id_seq', 16, true);
 --
 
 SELECT pg_catalog.setval('public.notifications_id_seq', 2, true);
+
+
+--
+-- Name: payments_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+--
+
+SELECT pg_catalog.setval('public.payments_id_seq', 3, true);
 
 
 --
@@ -1244,6 +1386,22 @@ ALTER TABLE ONLY public.jobs
 
 
 --
+-- Name: mentor_payrolls mentor_payrolls_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.mentor_payrolls
+    ADD CONSTRAINT mentor_payrolls_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: mentor_payrolls mentor_payrolls_slip_code_unique; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.mentor_payrolls
+    ADD CONSTRAINT mentor_payrolls_slip_code_unique UNIQUE (slip_code);
+
+
+--
 -- Name: mentors mentors_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -1273,6 +1431,22 @@ ALTER TABLE ONLY public.notifications
 
 ALTER TABLE ONLY public.password_reset_tokens
     ADD CONSTRAINT password_reset_tokens_pkey PRIMARY KEY (email);
+
+
+--
+-- Name: payments payments_invoice_code_unique; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.payments
+    ADD CONSTRAINT payments_invoice_code_unique UNIQUE (invoice_code);
+
+
+--
+-- Name: payments payments_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.payments
+    ADD CONSTRAINT payments_pkey PRIMARY KEY (id);
 
 
 --
@@ -1486,6 +1660,22 @@ ALTER TABLE ONLY public.id_cards
 
 
 --
+-- Name: mentor_payrolls mentor_payrolls_disbursed_by_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.mentor_payrolls
+    ADD CONSTRAINT mentor_payrolls_disbursed_by_foreign FOREIGN KEY (disbursed_by) REFERENCES public.users(id) ON DELETE SET NULL;
+
+
+--
+-- Name: mentor_payrolls mentor_payrolls_mentor_id_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.mentor_payrolls
+    ADD CONSTRAINT mentor_payrolls_mentor_id_foreign FOREIGN KEY (mentor_id) REFERENCES public.mentors(id) ON DELETE CASCADE;
+
+
+--
 -- Name: mentors mentors_user_id_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -1515,6 +1705,46 @@ ALTER TABLE ONLY public.notifications
 
 ALTER TABLE ONLY public.notifications
     ADD CONSTRAINT notifications_student_id_foreign FOREIGN KEY (student_id) REFERENCES public.students(id) ON DELETE CASCADE;
+
+
+--
+-- Name: payments payments_course_id_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.payments
+    ADD CONSTRAINT payments_course_id_foreign FOREIGN KEY (course_id) REFERENCES public.courses(id) ON DELETE CASCADE;
+
+
+--
+-- Name: payments payments_enrollment_id_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.payments
+    ADD CONSTRAINT payments_enrollment_id_foreign FOREIGN KEY (enrollment_id) REFERENCES public.enrollments(id) ON DELETE SET NULL;
+
+
+--
+-- Name: payments payments_guardian_id_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.payments
+    ADD CONSTRAINT payments_guardian_id_foreign FOREIGN KEY (guardian_id) REFERENCES public.guardians(id) ON DELETE SET NULL;
+
+
+--
+-- Name: payments payments_student_id_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.payments
+    ADD CONSTRAINT payments_student_id_foreign FOREIGN KEY (student_id) REFERENCES public.students(id) ON DELETE CASCADE;
+
+
+--
+-- Name: payments payments_verified_by_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.payments
+    ADD CONSTRAINT payments_verified_by_foreign FOREIGN KEY (verified_by) REFERENCES public.users(id) ON DELETE SET NULL;
 
 
 --
@@ -1569,5 +1799,5 @@ ALTER TABLE ONLY public.students
 -- PostgreSQL database dump complete
 --
 
-\unrestrict 2wH9Qkogtp2FEHGRQKjYOmcp1cdUkb6Vhhf6qmuEishcR64qmoBTdlX3V3i2gcr
+\unrestrict NUOIcAkTqITsmz5Kuq7N5pYCIEFQEiFnkmZN5lVz0kjvR5u7P7BmXohiIr0RGVw
 

@@ -15,28 +15,28 @@
                  hint: 'Lihat kartu QR presensi, jadwal kelas hari ini, dan catatan evaluasi dari mentor.',
                  placeholder: 'Masukkan NIS atau email',
                  demoEmail: 'siswa@saungacademy.id',
-                 demoPassword: 'SiswaSaung!26'
+                 demoPassword: 'SiswaSaung26'
              },
              parent: {
                  label: 'Orang Tua',
                  hint: 'Pantau kehadiran anak di kelas, kabar kepulangan, dan laporan perkembangan belajar.',
-                 placeholder: 'nama@email.com',
+                 placeholder: 'Masukkan email orang tua',
                  demoEmail: 'ortu@saungacademy.id',
-                 demoPassword: 'OrtuSaung!26'
+                 demoPassword: 'OrtuSaung26'
              },
              mentor: {
                  label: 'Mentor',
                  hint: 'Kelola sesi mengajar, presensi peserta didik, dan catatan pemahaman materi.',
-                 placeholder: 'nama@email.com',
+                 placeholder: 'Masukkan email mentor',
                  demoEmail: 'mentor@saungacademy.id',
-                 demoPassword: 'MentorSaung!26'
+                 demoPassword: 'MentorSaung26'
              },
              admin: {
                  label: 'Admin',
                  hint: 'Atur jadwal kelas, cetak kartu QR siswa, dan rekap kehadiran bulanan.',
-                 placeholder: 'nama@email.com',
+                 placeholder: 'Masukkan email admin',
                  demoEmail: 'admin@saungacademy.id',
-                 demoPassword: 'AdminSaung!26'
+                 demoPassword: 'AdminSaung26'
              }
          },
          selectRole(roleKey) {

@@ -8,11 +8,16 @@ use App\Http\Controllers\Admin\GuardianController;
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\SubjectController;
 use App\Http\Controllers\Admin\ReportController;
+use App\Http\Controllers\Admin\PaymentController as AdminPaymentController;
+use App\Http\Controllers\Admin\PayrollController as AdminPayrollController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Mentor\DashboardController as MentorDashboardController;
 use App\Http\Controllers\Parent\DashboardController as ParentDashboardController;
+use App\Http\Controllers\Mentor\PayrollController as MentorPayrollController;
+use App\Http\Controllers\Parent\PaymentController as ParentPaymentController;
 use App\Http\Controllers\Student\DashboardController as StudentDashboardController;
+
 use App\Http\Controllers\PublicStudentCheckController;
 use App\Http\Controllers\ScannerController;
 use Illuminate\Support\Facades\Route;
@@ -80,3 +85,20 @@ Route::middleware(['auth', 'role:parent'])->prefix('parent')->name('parent.')->g
 Route::middleware(['auth', 'role:student'])->prefix('student')->name('student.')->group(function () {
     Route::get('/dashboard', [StudentDashboardController::class, 'index'])->name('dashboard');
 });
+
+// Di dalam grup admin (prefix 'admin', name 'admin.'):
+    Route::get('/payments', [AdminPaymentController::class, 'index'])->name('payments.index');
+    Route::post('/payments', [AdminPaymentController::class, 'store'])->name('payments.store');
+    Route::post('/payments/generate-monthly', [AdminPaymentController::class, 'generateMonthly'])->name('payments.generate-monthly');
+    Route::patch('/payments/{payment}/verify', [AdminPaymentController::class, 'verify'])->name('payments.verify');
+
+    Route::get('/payrolls', [AdminPayrollController::class, 'index'])->name('payrolls.index');
+    Route::post('/payrolls', [AdminPayrollController::class, 'store'])->name('payrolls.store');
+    Route::patch('/payrolls/{payroll}/disburse', [AdminPayrollController::class, 'disburse'])->name('payrolls.disburse');
+
+    // Di dalam grup mentor (prefix 'mentor', name 'mentor.'):
+    Route::get('/payrolls', [MentorPayrollController::class, 'index'])->name('payrolls.index');
+
+    // Di dalam grup parent (prefix 'parent', name 'parent.'):
+    Route::get('/payments', [ParentPaymentController::class, 'index'])->name('payments.index');
+    Route::post('/payments/{payment}/submit', [ParentPaymentController::class, 'submit'])->name('payments.submit');
