@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict NUOIcAkTqITsmz5Kuq7N5pYCIEFQEiFnkmZN5lVz0kjvR5u7P7BmXohiIr0RGVw
+\restrict KyTi2xUMw6Du7vNbUMJzO1I0ulcDOyJ7vGgKyjeZyCDb7QEO25yWej2AfJEsFCs
 
 -- Dumped from database version 18.7
 -- Dumped by pg_dump version 18.7
@@ -1084,8 +1084,9 @@ COPY public.session_notes (id, class_session_id, student_id, mentor_id, materi_d
 --
 
 COPY public.sessions (id, user_id, ip_address, user_agent, payload, last_activity) FROM stdin;
-9WafDVzwpQkBZi48YbmAP2Xk26LmNgW7SFDoGpc7	\N	127.0.0.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.148.0 Chrome/150.0.7871.250 Electron/43.8.10 Safari/537.36	eyJfdG9rZW4iOiJYT0FSSG5RSDRkeGpHWElJOUJpSDZlbk9ZNnY1akM3dzNtVkVyT3FqIiwidXJsIjp7ImludGVuZGVkIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDBcL2FkbWluXC9jb3Vyc2VzIn0sIl9wcmV2aW91cyI6eyJ1cmwiOiJodHRwOlwvXC8xMjcuMC4wLjE6ODAwMFwvbG9naW4iLCJyb3V0ZSI6ImxvZ2luIn0sIl9mbGFzaCI6eyJvbGQiOltdLCJuZXciOltdfX0=	1796034485
-9qN6dNr0QkQ7tbYV2QsAvklVG2R0oBgQk9lJ8QHR	1	127.0.0.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36	eyJfdG9rZW4iOiJDaTlDdlpDTWsxazQxRFVsOElBSUU0cm5hV05EUkZGVHFJbXV2b3UyIiwiX2ZsYXNoIjp7Im5ldyI6W10sIm9sZCI6W119LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDBcL2FkbWluXC9yZXBvcnRzIiwicm91dGUiOiJhZG1pbi5yZXBvcnRzLmluZGV4In0sImxvZ2luX3dlYl81OWJhMzZhZGRjMmIyZjk0MDE1ODBmMDE0YzdmNThlYTRlMzA5ODlkIjoxLCJwYXNzd29yZF9oYXNoX3dlYiI6ImZkZWY5N2JhYjczMjI1MGFiMDI1MzM4ODZiYWQ5ZWEwZGViNDA3ZTM5MTMwYjAxMWE5NWYyNzAyMmU2YjJmMDcifQ==	1796035321
+9qN6dNr0QkQ7tbYV2QsAvklVG2R0oBgQk9lJ8QHR	1	127.0.0.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36	eyJfdG9rZW4iOiJDaTlDdlpDTWsxazQxRFVsOElBSUU0cm5hV05EUkZGVHFJbXV2b3UyIiwiX2ZsYXNoIjp7Im5ldyI6W10sIm9sZCI6W119LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDBcL2FkbWluXC9yZXBvcnRzIiwicm91dGUiOiJhZG1pbi5yZXBvcnRzLmluZGV4In0sImxvZ2luX3dlYl81OWJhMzZhZGRjMmIyZjk0MDE1ODBmMDE0YzdmNThlYTRlMzA5ODlkIjoxLCJwYXNzd29yZF9oYXNoX3dlYiI6ImZkZWY5N2JhYjczMjI1MGFiMDI1MzM4ODZiYWQ5ZWEwZGViNDA3ZTM5MTMwYjAxMWE5NWYyNzAyMmU2YjJmMDcifQ==	1796036513
+5m3exa9xIP8v22tiiLnR1A8hpaoTNgj27CidsodL	1	127.0.0.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.148.0 Chrome/150.0.7871.250 Electron/43.8.10 Safari/537.36	eyJfdG9rZW4iOiJvamc0TEJEMzNSNVJTQ2NLbFU2SWFFU3pDSkxjMjJIQm9OUE1CVlA4IiwiX2ZsYXNoIjp7Im5ldyI6W10sIm9sZCI6W119LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDBcL2FkbWluXC9wYXltZW50cz9zdGF0dXM9cGFpZCIsInJvdXRlIjoiYWRtaW4ucGF5bWVudHMuaW5kZXgifSwibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiOjEsInBhc3N3b3JkX2hhc2hfd2ViIjoiZmRlZjk3YmFiNzMyMjUwYWIwMjUzMzg4NmJhZDllYTBkZWI0MDdlMzkxMzBiMDExYTk1ZjI3MDIyZTZiMmYwNyJ9	1796037678
+zEKO65pTUC0kBXwYXwUMuMAd7rakbquqdBYTCTUK	\N	127.0.0.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.148.0 Chrome/150.0.7871.250 Electron/43.8.10 Safari/537.36	eyJfdG9rZW4iOiJpVjhFSUZhNkZlMHF2QjEwQ3pUVVl4cGZFS2wyRjlHTXo4ZkYxeFJBIiwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cLzEyNy4wLjAuMTo4MDAwIiwicm91dGUiOiJob21lIn0sIl9mbGFzaCI6eyJvbGQiOltdLCJuZXciOltdfX0=	1796038527
 \.
 
 
@@ -1131,11 +1132,11 @@ COPY public.users (id, name, email, email_verified_at, password, role, phone, av
 3	Bu Siti Rahma	mentor2@saungacademy.id	2026-11-29 21:16:37	$2y$12$bjiKBcc.HasYOfMu9.I/f.Sy9WvCimCTjtBU1Q4lzoJANJurCo8k6	mentor	081300000002	\N	\N	2026-11-29 21:16:38	2026-11-30 17:37:41	\N
 4	Hendra Wijaya	ortu@saungacademy.id	2026-11-29 21:16:38	$2y$12$xCtC1.d4qNOLLLy68DsZZ.keRNuRQ/QaThBvANOiiJ2uxQAvAUX7.	parent	081400000001	\N	\N	2026-11-29 21:16:38	2026-11-30 17:37:41	\N
 5	Rina Marlina	ortu2@saungacademy.id	2026-11-29 21:16:38	$2y$12$9rK1a6IYF9QDpQkU8r43w.yRxAHiNG2s3eUCVEyFSRDLD7vVbTLT6	parent	081400000002	\N	\N	2026-11-29 21:16:38	2026-11-30 17:37:41	\N
-1	Admin Saung	admin@saungacademy.id	2026-11-29 21:16:37	$2y$12$0qFQO14pUqWOaLiPHh//J.sB9DG35dJXwlwFksdX0Y1Xfwshnh1RS	admin	081200000001	\N	7YqyqqOH4eq13t4rnJElC7f1yhgVlBUflHdLJy0c6t0TMJ74Dpx8U7fnoVMV	2026-11-29 21:16:37	2026-11-30 17:37:41	\N
 8	Nabila Putri Wijaya	2026002@saungacademy.id	\N	$2y$12$7mJ4J73sVoTBgshmK/nWoeuv.AtL9Z2CdQjz4FqRelFrQq5d.r47S	student	\N	\N	\N	2026-11-30 09:18:41	2026-11-30 17:37:42	\N
 9	Rizky Aditya Pratama	2026003@saungacademy.id	\N	$2y$12$sIM3AK4/s2RIURdGvggoC.TfU9WLwLKGe7ZP0lvg9PwpVkmCvaZTy	student	\N	\N	\N	2026-11-30 09:18:42	2026-11-30 17:37:42	\N
 2	Pak Budi Santoso	mentor@saungacademy.id	2026-11-29 21:16:37	$2y$12$TMeqUEzjiANAbojRWpTn..Pykzu0Hjs00luNxqm1w03Em2fryS0C.	mentor	081300000001	\N	RHWNt02u5wO2MqY5NsY9N1NO5LWfmt9QHS2oXSSSwkDyfLwpbV1koVFrAT0D	2026-11-29 21:16:37	2026-11-30 17:37:42	\N
 7	Ahmad Fauzan Wijaya	siswa@saungacademy.id	\N	$2y$12$pV.jnO9Lc1PhjXJAj3/MSOixHfvDhzFY5JJ1CcjUk8G2Io3pKpoB.	student	\N	\N	6PUt2unjqdc2K993Srq1P4MONSbZ7AhyZKcV0tpknQVlTD7W036D4Ua3CIxQ	2026-11-30 09:18:41	2026-11-30 17:37:42	\N
+1	Admin Saung	admin@saungacademy.id	2026-11-29 21:16:37	$2y$12$0qFQO14pUqWOaLiPHh//J.sB9DG35dJXwlwFksdX0Y1Xfwshnh1RS	admin	081200000001	\N	MmmMD3yz8mg01FqHnafNGHbK7jkoYX8umEQHrlEFNtBSw9KiTF4YLfO71Wgf	2026-11-29 21:16:37	2026-11-30 17:37:41	\N
 \.
 
 
@@ -1799,5 +1800,5 @@ ALTER TABLE ONLY public.students
 -- PostgreSQL database dump complete
 --
 
-\unrestrict NUOIcAkTqITsmz5Kuq7N5pYCIEFQEiFnkmZN5lVz0kjvR5u7P7BmXohiIr0RGVw
+\unrestrict KyTi2xUMw6Du7vNbUMJzO1I0ulcDOyJ7vGgKyjeZyCDb7QEO25yWej2AfJEsFCs
 
