@@ -27,7 +27,7 @@ class DatabaseSeeder extends Seeder
         // Admin
         $adminUser = User::create([
             'name'              => 'Admin Saung',
-            'email'             => 'admin@saungacademy.test',
+            'email'             => 'admin@saungacademy.id',
             'email_verified_at' => now(),
             'password'          => 'password',
             'role'              => 'admin',
@@ -37,7 +37,7 @@ class DatabaseSeeder extends Seeder
         // Mentors
         $mentorUser1 = User::create([
             'name'              => 'Pak Budi Santoso',
-            'email'             => 'mentor@saungacademy.test',
+            'email'             => 'mentor@saungacademy.id',
             'email_verified_at' => now(),
             'password'          => 'password',
             'role'              => 'mentor',
@@ -46,7 +46,7 @@ class DatabaseSeeder extends Seeder
 
         $mentorUser2 = User::create([
             'name'              => 'Bu Siti Rahma',
-            'email'             => 'mentor2@saungacademy.test',
+            'email'             => 'mentor2@saungacademy.id',
             'email_verified_at' => now(),
             'password'          => 'password',
             'role'              => 'mentor',
@@ -56,7 +56,7 @@ class DatabaseSeeder extends Seeder
         // Parents
         $parentUser1 = User::create([
             'name'              => 'Hendra Wijaya',
-            'email'             => 'ortu@saungacademy.test',
+            'email'             => 'ortu@saungacademy.id',
             'email_verified_at' => now(),
             'password'          => 'password',
             'role'              => 'parent',
@@ -65,7 +65,7 @@ class DatabaseSeeder extends Seeder
 
         $parentUser2 = User::create([
             'name'              => 'Rina Marlina',
-            'email'             => 'ortu2@saungacademy.test',
+            'email'             => 'ortu2@saungacademy.id',
             'email_verified_at' => now(),
             'password'          => 'password',
             'role'              => 'parent',

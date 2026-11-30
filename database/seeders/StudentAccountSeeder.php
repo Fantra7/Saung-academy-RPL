@@ -19,14 +19,14 @@ class StudentAccountSeeder extends Seeder
             }
 
             $email = $index === 0
-                ? 'siswa@saungacademy.test'
-                : strtolower(preg_replace('/[^a-zA-Z0-9]/', '', $student->nis)) . '@saungacademy.test';
+                ? 'siswa@saungacademy.id'
+                : strtolower(preg_replace('/[^a-zA-Z0-9]/', '', $student->nis)) . '@saungacademy.id';
 
             $user = User::updateOrCreate(
                 ['email' => $email],
                 [
                     'name' => $student->full_name,
-                    'password' => Hash::make('password'),
+                    'password' => Hash::make('SiswaSaung!26'),
                     'role' => 'student',
                 ],
             );

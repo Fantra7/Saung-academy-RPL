@@ -1,6 +1,6 @@
 @extends('layouts.guest')
 
-@section('title', 'Masuk Akun')
+@section('title', 'Masuk')
 
 @section('content')
 <div class="bg-white rounded-3xl shadow-sm border border-stone-200/90 overflow-hidden grid grid-cols-1 lg:grid-cols-12"
@@ -12,35 +12,39 @@
          roles: {
              student: {
                  label: 'Siswa',
-                 hint: 'Buka kartu QR presensi, jadwal kelas hari ini, dan catatan evaluasi dari mentor.',
-                 placeholder: 'Masukkan email atau NIS siswa',
-                 demoEmail: 'siswa@saungacademy.test'
+                 hint: 'Lihat kartu QR presensi, jadwal kelas hari ini, dan catatan evaluasi dari mentor.',
+                 placeholder: 'Masukkan NIS atau email',
+                 demoEmail: 'siswa@saungacademy.id',
+                 demoPassword: 'SiswaSaung!26'
              },
              parent: {
                  label: 'Orang Tua',
-                 hint: 'Cek status kehadiran anak di kelas, notifikasi kepulangan, dan rapor perkembangan.',
+                 hint: 'Pantau kehadiran anak di kelas, kabar kepulangan, dan laporan perkembangan belajar.',
                  placeholder: 'nama@email.com',
-                 demoEmail: 'ortu@saungacademy.test'
+                 demoEmail: 'ortu@saungacademy.id',
+                 demoPassword: 'OrtuSaung!26'
              },
              mentor: {
                  label: 'Mentor',
-                 hint: 'Kelola sesi kelas harian, presensi peserta didik, dan catatan capaian materi.',
-                 placeholder: 'nama@saungacademy.test',
-                 demoEmail: 'mentor@saungacademy.test'
+                 hint: 'Kelola sesi mengajar, presensi peserta didik, dan catatan pemahaman materi.',
+                 placeholder: 'nama@email.com',
+                 demoEmail: 'mentor@saungacademy.id',
+                 demoPassword: 'MentorSaung!26'
              },
              admin: {
                  label: 'Admin',
                  hint: 'Atur jadwal kelas, cetak kartu QR siswa, dan rekap kehadiran bulanan.',
-                 placeholder: 'admin@saungacademy.test',
-                 demoEmail: 'admin@saungacademy.test'
+                 placeholder: 'nama@email.com',
+                 demoEmail: 'admin@saungacademy.id',
+                 demoPassword: 'AdminSaung!26'
              }
          },
-         selectRole(roleKey, autoFill = true) {
+         selectRole(roleKey) {
              this.activeRole = roleKey;
-             if (autoFill) {
-                 this.email = this.roles[roleKey].demoEmail;
-                 this.password = 'password';
-             }
+         },
+         fillQuickAccount() {
+             this.email = this.roles[this.activeRole].demoEmail;
+             this.password = this.roles[this.activeRole].demoPassword;
          }
      }">
 
@@ -65,12 +69,12 @@
 
         <div class="mt-8 pt-6 border-t border-emerald-700/80 space-y-2.5 text-xs text-emerald-100">
             <div class="flex items-center justify-between">
-                <span class="text-emerald-300">Jam Operasional</span>
+                <span class="text-emerald-300">Jam Belajar</span>
                 <span class="font-medium">Senin &ndash; Sabtu, 13.00 &ndash; 20.30 WIB</span>
             </div>
             <div class="flex items-center justify-between">
-                <span class="text-emerald-300">Akses Cepat</span>
-                <span class="font-medium">Pilih peran di samping untuk masuk</span>
+                <span class="text-emerald-300">Layanan Bantuan</span>
+                <span class="font-medium">0812-8490-2210</span>
             </div>
         </div>
     </div>
@@ -79,16 +83,15 @@
     <div class="lg:col-span-7 p-6 sm:p-9">
         <div class="mb-5">
             <h2 class="text-xl font-bold text-slate-900">Masuk ke Akun</h2>
-            <p class="text-xs text-slate-500 mt-1">Pilih jenis akun Anda, lalu lengkapi data masuk di bawah ini.</p>
+            <p class="text-xs text-slate-500 mt-1">Pilih peran Anda untuk melanjutkan.</p>
         </div>
 
-        {{-- Pemilih Peran (Termasuk Siswa) --}}
+        {{-- Pemilih Peran --}}
         <div class="mb-5">
-            <span class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-2">Masuk Sebagai</span>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 <template x-for="(info, key) in roles" :key="key">
                     <button type="button"
-                            @click="selectRole(key, true)"
+                            @click="selectRole(key)"
                             :class="activeRole === key
                                 ? 'bg-emerald-50 border-emerald-600 text-emerald-800 font-bold shadow-2xs'
                                 : 'bg-stone-50 border-stone-200 text-slate-600 hover:bg-stone-100 font-medium'"
@@ -116,7 +119,7 @@
 
             <div>
                 <label for="email" class="block text-xs font-semibold text-slate-700 mb-1.5"
-                       x-text="activeRole === 'student' ? 'Email atau NIS Siswa' : 'Alamat Email'"></label>
+                       x-text="activeRole === 'student' ? 'Email atau NIS' : 'Alamat Email'"></label>
                 <input
                     id="email"
                     type="text"
@@ -126,7 +129,7 @@
                     autofocus
                     autocomplete="username"
                     :placeholder="roles[activeRole].placeholder"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600"
                 >
             </div>
 
@@ -141,7 +144,7 @@
                         required
                         autocomplete="current-password"
                         placeholder="Masukkan kata sandi"
-                        class="w-full px-3.5 py-2.5 pr-16 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600"
+                        class="w-full px-3.5 py-2.5 pr-16 rounded-xl border border-stone-300 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600"
                     >
                     <button type="button"
                             @click="showPassword = !showPassword"
@@ -154,8 +157,14 @@
             <div class="flex items-center justify-between pt-0.5">
                 <label class="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
                     <input type="checkbox" name="remember" class="rounded border-stone-300 text-emerald-700 focus:ring-emerald-600">
-                    <span>Tetap masuk di perangkat ini</span>
+                    <span>Ingat saya</span>
                 </label>
+
+                <button type="button"
+                        @click="fillQuickAccount()"
+                        class="text-[11px] text-slate-400 hover:text-emerald-700 underline underline-offset-2 transition cursor-pointer"
+                        x-text="'Isi akun ' + roles[activeRole].label.toLowerCase()">
+                </button>
             </div>
 
             <button type="submit"

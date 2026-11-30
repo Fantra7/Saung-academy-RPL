@@ -329,7 +329,7 @@
                         </label>
                         <textarea name="materi_dikuasai" rows="3" required
                                   x-model="form.materi_dikuasai"
-                                  placeholder="Contoh: Siswa mampu memahami konsep pecahan senilai dan menyelesaikan 8/10 soal cerita dengan tepat."
+                                  placeholder="Tulis materi yang sudah dipahami siswa hari ini..."
                                   class="w-full rounded-xl border-slate-300 text-sm focus:border-emerald-500 focus:ring-emerald-500"></textarea>
                     </div>
 
@@ -339,7 +339,7 @@
                         </label>
                         <textarea name="area_perbaikan" rows="2"
                                   x-model="form.area_perbaikan"
-                                  placeholder="Opsional: Ketelitian saat mengubah pecahan campuran ke desimal."
+                                  placeholder="Bagian materi yang masih perlu dilatih (opsional)"
                                   class="w-full rounded-xl border-slate-300 text-sm focus:border-emerald-500 focus:ring-emerald-500"></textarea>
                     </div>
 
@@ -366,7 +366,7 @@
                             </label>
                             <textarea name="remedial_note" rows="2"
                                       x-model="form.remedial_note"
-                                      placeholder="Contoh: Disarankan mengikuti sesi penguatan 30 menit pada hari Sabtu pukul 10.00 WIB."
+                                      placeholder="Saran jadwal atau materi penguatan..."
                                       class="w-full rounded-xl border-amber-300 bg-white text-sm focus:border-amber-500 focus:ring-amber-500"></textarea>
                         </div>
                     </div>

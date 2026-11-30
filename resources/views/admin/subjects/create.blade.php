@@ -10,7 +10,7 @@
 
         <div>
             <label class="block text-sm font-semibold text-slate-700 mb-1.5">Nama Mata Pelajaran *</label>
-            <input type="text" name="name" value="{{ old('name') }}" required placeholder="Contoh: Matematika"
+            <input type="text" name="name" value="{{ old('name') }}" required placeholder="Matematika"
                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
         </div>
 

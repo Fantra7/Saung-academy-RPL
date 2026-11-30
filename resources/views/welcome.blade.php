@@ -90,7 +90,7 @@
                 @else
                     <a href="{{ route('login') }}"
                        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition">
-                        Masuk Akun
+                        Login
                     </a>
                 @endauth
             </div>
@@ -471,7 +471,7 @@
                         <li>Alamat: Saung Belajar Utama, Jl. Pendidikan No. 12, Indonesia</li>
                         <li>Jam Operasional: Senin &ndash; Minggu, 08.00 &ndash; 17.00 WIB</li>
                         <li>WhatsApp Admin: 0812-0000-0001</li>
-                        <li>Email: info@saungacademy.test</li>
+                        <li>Email: info@saungacademy.id</li>
                     </ul>
                 </div>
 
@@ -507,7 +507,7 @@
                 Masukkan kode kartu siswa untuk melihat status kelas terkini, atau pindai langsung QR Code pada kartu menggunakan kamera ponsel.
             </p>
             <form @submit.prevent="goCheckQr()" class="space-y-3">
-                <input type="text" x-model="qrInput" required placeholder="Contoh: 550e8400-e29b-41d4-a716-446655440000"
+                <input type="text" x-model="qrInput" required placeholder="Ketik kode kartu siswa..."
                        class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600">
                 <div class="flex items-center justify-end gap-2">
                     <button type="button" @click="qrModalOpen = false"
