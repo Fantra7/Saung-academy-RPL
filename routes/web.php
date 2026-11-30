@@ -12,6 +12,7 @@ use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Mentor\DashboardController as MentorDashboardController;
 use App\Http\Controllers\Parent\DashboardController as ParentDashboardController;
+use App\Http\Controllers\Student\DashboardController as StudentDashboardController;
 use App\Http\Controllers\PublicStudentCheckController;
 use App\Http\Controllers\ScannerController;
 use Illuminate\Support\Facades\Route;
@@ -73,4 +74,9 @@ Route::middleware(['auth', 'role:parent'])->prefix('parent')->name('parent.')->g
     Route::get('/students/{student}/transcript', [ParentDashboardController::class, 'transcript'])->name('students.transcript');
     Route::post('/notifications/{notification}/read', [ParentDashboardController::class, 'markNotificationRead'])->name('notifications.read');
     Route::post('/notifications/read-all', [ParentDashboardController::class, 'markAllNotificationsRead'])->name('notifications.read-all');
+});
+
+// ── Student Routes ─────────────────────────────────────────────────────────
+Route::middleware(['auth', 'role:student'])->prefix('student')->name('student.')->group(function () {
+    Route::get('/dashboard', [StudentDashboardController::class, 'index'])->name('dashboard');
 });

@@ -64,4 +64,14 @@ class User extends Authenticatable
     {
         return $this->role === 'parent';
     }
+
+    public function student()
+    {
+        return $this->hasOne(Student::class);
+    }
+
+    public function isStudent(): bool
+    {
+        return $this->role === 'student';
+    }
 }

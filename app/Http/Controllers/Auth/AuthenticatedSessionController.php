@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\Student;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -11,9 +12,6 @@ use Illuminate\View\View;
 
 class AuthenticatedSessionController extends Controller
 {
-    /**
-     * Display the login view.
-     */
     public function create(): View|RedirectResponse
     {
         if (Auth::check()) {
@@ -23,25 +21,35 @@ class AuthenticatedSessionController extends Controller
         return view('auth.login');
     }
 
-    /**
-     * Handle an incoming authentication request.
-     */
     public function store(Request $request): RedirectResponse
     {
-        $credentials = $request->validate([
-            'email' => ['required', 'string', 'email'],
+        $validated = $request->validate([
+            'email' => ['required', 'string'],
             'password' => ['required', 'string'],
         ], [
-            'email.required' => 'Email wajib diisi.',
-            'email.email' => 'Format email tidak valid.',
-            'password.required' => 'Password wajib diisi.',
+            'email.required' => 'Email atau NIS wajib diisi.',
+            'password.required' => 'Kata sandi wajib diisi.',
         ]);
 
-        if (! Auth::attempt($credentials, $request->boolean('remember'))) {
+        $loginInput = trim($validated['email']);
+        $resolvedEmail = $loginInput;
+
+        if (! filter_var($loginInput, FILTER_VALIDATE_EMAIL)) {
+            $student = Student::query()
+                ->with('user')
+                ->where('nis', $loginInput)
+                ->first();
+
+            if ($student?->user) {
+                $resolvedEmail = $student->user->email;
+            }
+        }
+
+        if (! Auth::attempt(['email' => $resolvedEmail, 'password' => $validated['password']], $request->boolean('remember'))) {
             return back()
                 ->withInput($request->only('email', 'remember'))
                 ->withErrors([
-                    'email' => 'Email atau password tidak sesuai.',
+                    'email' => 'Email/NIS atau kata sandi belum sesuai.',
                 ]);
         }
 
@@ -50,9 +58,6 @@ class AuthenticatedSessionController extends Controller
         return redirect()->intended($this->redirectPathFor(Auth::user()));
     }
 
-    /**
-     * Destroy an authenticated session.
-     */
     public function destroy(Request $request): RedirectResponse
     {
         Auth::guard('web')->logout();
@@ -60,7 +65,7 @@ class AuthenticatedSessionController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login')->with('status', 'Anda telah berhasil keluar.');
+        return redirect()->route('login')->with('status', 'Sesi Anda telah berakhir.');
     }
 
     private function redirectPathFor(?User $user): string
@@ -69,6 +74,7 @@ class AuthenticatedSessionController extends Controller
             'admin' => route('admin.dashboard'),
             'mentor' => route('mentor.dashboard'),
             'parent' => route('parent.dashboard'),
+            'student' => route('student.dashboard'),
             default => route('login'),
         };
     }

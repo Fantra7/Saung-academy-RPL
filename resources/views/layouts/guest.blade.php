@@ -9,25 +9,19 @@
     <meta name="apple-mobile-web-app-title" content="Saung Academy">
     <link rel="manifest" href="/manifest.json">
     <link rel="apple-touch-icon" href="/icons/icon-192.png">
-    <title>@yield('title', 'Masuk') - Saung Academy</title>
+    <title>@yield('title', 'Masuk') — Saung Academy</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-gradient-to-br from-emerald-50 via-white to-teal-50 text-slate-800 antialiased min-h-screen flex flex-col justify-center items-center p-4">
-    <div class="w-full max-w-md">
-        <div class="text-center mb-6">
-            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-emerald-600 text-white font-bold text-2xl shadow-md mb-3">
-                S
-            </div>
-            <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Saung Academy</h1>
-            <p class="text-sm text-slate-500 mt-1">Sistem Absensi QR Code & Monitoring Belajar</p>
-        </div>
-
+<body class="bg-stone-100/80 text-slate-800 antialiased min-h-screen flex flex-col justify-center items-center p-4 sm:p-6">
+    <div class="w-full max-w-4xl">
         @yield('content')
 
-        <p class="text-center text-xs text-slate-400 mt-6">
-            &copy; {{ date('Y') }} Saung Academy &bull; Platform Pendidikan Terpadu
-        </p>
+        <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 px-1">
+            <a href="{{ url('/') }}" class="hover:text-emerald-700 transition">&larr; Kembali ke beranda</a>
+            <span>&copy; {{ date('Y') }} Saung Academy &mdash; Ruang Belajar &amp; Pendampingan Siswa</span>
+        </div>
     </div>
+
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
