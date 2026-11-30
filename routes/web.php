@@ -102,3 +102,24 @@ Route::middleware(['auth', 'role:student'])->prefix('student')->name('student.')
     // Di dalam grup parent (prefix 'parent', name 'parent.'):
     Route::get('/payments', [ParentPaymentController::class, 'index'])->name('payments.index');
     Route::post('/payments/{payment}/submit', [ParentPaymentController::class, 'submit'])->name('payments.submit');
+
+// ── Finance & Payroll Routes ───────────────────────────────────────────────
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/payments', [\App\Http\Controllers\Admin\PaymentController::class, 'index'])->name('payments.index');
+    Route::post('/payments', [\App\Http\Controllers\Admin\PaymentController::class, 'store'])->name('payments.store');
+    Route::post('/payments/generate-monthly', [\App\Http\Controllers\Admin\PaymentController::class, 'generateMonthly'])->name('payments.generate-monthly');
+    Route::patch('/payments/{payment}/verify', [\App\Http\Controllers\Admin\PaymentController::class, 'verify'])->name('payments.verify');
+
+    Route::get('/payrolls', [\App\Http\Controllers\Admin\PayrollController::class, 'index'])->name('payrolls.index');
+    Route::post('/payrolls', [\App\Http\Controllers\Admin\PayrollController::class, 'store'])->name('payrolls.store');
+    Route::patch('/payrolls/{payroll}/disburse', [\App\Http\Controllers\Admin\PayrollController::class, 'disburse'])->name('payrolls.disburse');
+});
+
+Route::middleware(['auth', 'role:mentor'])->prefix('mentor')->name('mentor.')->group(function () {
+    Route::get('/payrolls', [\App\Http\Controllers\Mentor\PayrollController::class, 'index'])->name('payrolls.index');
+});
+
+Route::middleware(['auth', 'role:parent'])->prefix('parent')->name('parent.')->group(function () {
+    Route::get('/payments', [\App\Http\Controllers\Parent\PaymentController::class, 'index'])->name('payments.index');
+    Route::post('/payments/{payment}/submit', [\App\Http\Controllers\Parent\PaymentController::class, 'submit'])->name('payments.submit');
+});
