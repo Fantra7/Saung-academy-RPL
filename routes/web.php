@@ -17,6 +17,7 @@ use App\Http\Controllers\Parent\DashboardController as ParentDashboardController
 use App\Http\Controllers\Mentor\PayrollController as MentorPayrollController;
 use App\Http\Controllers\Parent\PaymentController as ParentPaymentController;
 use App\Http\Controllers\Student\DashboardController as StudentDashboardController;
+use Illuminate\Support\Facades\Artisan;
 
 use App\Http\Controllers\PublicStudentCheckController;
 use App\Http\Controllers\ScannerController;
@@ -44,6 +45,11 @@ Route::middleware(['auth', 'role:admin,mentor'])->prefix('scanner')->name('scann
 // ── Admin Routes ───────────────────────────────────────────────────────────
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+    Route::post('/scheduler/run-session-check', function () {
+        Artisan::call('sessions:notify-ended', ['--sync' => true, '--force' => true]);
+
+        return back()->with('success', trim(Artisan::output()));
+    })->name('scheduler.run-session-check');
 
     Route::resource('students', StudentController::class)->except(['show']);
     Route::get('students/{student}/print-card', [StudentController::class, 'printCard'])->name('students.print-card');

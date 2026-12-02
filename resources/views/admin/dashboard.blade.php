@@ -52,6 +52,20 @@
     </div>
 </div>
 
+{{-- Session notification scheduler --}}
+<div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div>
+        <h2 class="text-sm font-bold text-slate-800">Scheduler Notifikasi Kelas Berakhir</h2>
+        <p class="mt-1 text-xs text-slate-500">Pemeriksaan otomatis berjalan setiap menit (everyMinute).</p>
+    </div>
+    <form method="POST" action="{{ route('admin.scheduler.run-session-check') }}">
+        @csrf
+        <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 transition font-semibold text-sm">
+            Jalankan Cek Sesi Sekarang
+        </button>
+    </form>
+</div>
+
 {{-- Quick Actions --}}
 <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 mb-6">
     <h2 class="text-sm font-bold text-slate-800 mb-3">Aksi Cepat</h2>
