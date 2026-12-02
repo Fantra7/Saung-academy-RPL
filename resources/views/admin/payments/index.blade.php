@@ -2,7 +2,7 @@
 
 @section('title', 'Pembayaran Siswa')
 @section('header', 'Pembayaran Biaya Belajar Siswa')
-@section('subheader', 'Kelola tagihan kelas dan verifikasi pembayaran dari orang tua')
+@section('subheader', 'Buat tagihan kelas dan cek pembayaran dari orang tua')
 
 @section('content')
 <div x-data="{ createModal: false }" class="space-y-6">
@@ -141,7 +141,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6" class="px-4 py-8 text-center text-slate-500">Belum ada data transaksi pembayaran.</td>
+                        <td colspan="6" class="px-4 py-8 text-center text-slate-500">Belum ada pembayaran yang tercatat.</td>
                     </tr>
                 @endforelse
             </tbody>

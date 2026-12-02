@@ -2,13 +2,13 @@
 
 @section('title', 'Data Siswa')
 @section('header', 'Data Siswa & ID Card')
-@section('subheader', 'Kelola siswa, relasi orang tua, dan kartu QR Code absensi')
+@section('subheader', 'Kelola data siswa, orang tua/wali, dan kartu QR')
 
 @section('content')
 <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 mb-5">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <form method="GET" action="{{ route('admin.students.index') }}" class="flex flex-wrap items-center gap-2 flex-1">
-            <input type="text" name="search" value="{{ $search }}" placeholder="Cari nama atau NIS..."
+            <input type="text" name="search" value="{{ $search }}" placeholder="Cari nama atau NIS"
                    class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm w-full sm:w-56 focus:outline-none focus:ring-2 focus:ring-emerald-500">
             <select name="education_level" class="px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
                 <option value="">Semua Jenjang</option>
@@ -122,7 +122,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6" class="px-5 py-8 text-center text-slate-500">Belum ada data siswa.</td>
+                        <td colspan="6" class="px-5 py-8 text-center text-slate-500">Belum ada siswa. Tambahkan siswa pertama Anda.</td>
                     </tr>
                 @endforelse
             </tbody>

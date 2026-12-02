@@ -74,4 +74,9 @@ class User extends Authenticatable
     {
         return $this->role === 'student';
     }
+
+    public function getAvatarUrlAttribute(): ?string
+    {
+        return filled($this->avatar) ? asset('storage/'.$this->avatar) : null;
+    }
 }

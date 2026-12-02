@@ -2,7 +2,7 @@
 
 @section('title', 'Mata Pelajaran')
 @section('header', 'Mata Pelajaran')
-@section('subheader', 'Daftar bidang studi yang tersedia di Saung Academy')
+@section('subheader', 'Mata pelajaran yang tersedia di Saung Academy')
 
 @section('content')
 <div class="mb-5 flex justify-end">

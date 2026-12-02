@@ -2,7 +2,7 @@
 
 @section('title', 'QR Scanner Absensi')
 @section('header', 'QR Scanner Absensi')
-@section('subheader', 'Scan kartu ID siswa via kamera laptop/HP, scanner USB, atau ketik NIS/kode QR')
+@section('subheader', 'Pindai kartu dengan kamera atau scanner USB, atau masukkan NIS/kode QR')
 
 @section('content')
 <div x-data="qrScannerApp({
@@ -77,7 +77,7 @@
                         x-model="manualCode"
                         type="text"
                         autocomplete="off"
-                        placeholder="Arahkan scanner USB ke sini atau ketik NIS (mis. 2026001)..."
+                        placeholder="Pindai atau ketik NIS siswa"
                         class="flex-1 px-4 py-3 rounded-xl border-2 border-slate-200 text-sm font-mono focus:outline-none focus:border-emerald-500"
                     >
                     <button type="submit" :disabled="processing"
@@ -227,7 +227,7 @@
                         </div>
                     @empty
                         <div class="p-6 text-center text-xs text-slate-500">
-                            Tidak ada jadwal sesi hari ini.
+                            Belum ada jadwal sesi hari ini.
                         </div>
                     @endforelse
                 </div>
@@ -240,7 +240,7 @@
                 </div>
                 <div class="divide-y divide-slate-100 max-h-72 overflow-y-auto">
                     <template x-if="logs.length === 0">
-                        <div class="p-6 text-center text-xs text-slate-500">Belum ada absensi tercatat hari ini.</div>
+                        <div class="p-6 text-center text-xs text-slate-500">Belum ada presensi hari ini.</div>
                     </template>
                     <template x-for="(log, idx) in logs" :key="idx">
                         <div class="px-4 py-3 flex items-center justify-between gap-2 text-xs">

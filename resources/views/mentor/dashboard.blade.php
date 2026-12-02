@@ -2,7 +2,7 @@
 
 @section('title', 'Dashboard Mentor')
 @section('header', 'Dashboard Mentor')
-@section('subheader', 'Halo, ' . $mentor->full_name . ' — Kelola sesi mengajar & capaian belajar siswa hari ini')
+@section('subheader', 'Halo, ' . $mentor->full_name . ' — lihat jadwal dan catatan belajar siswa hari ini')
 
 @section('content')
 <div x-data="{
@@ -29,6 +29,15 @@
         this.modalOpen = true;
     }
 }">
+    <div class="mb-6 rounded-3xl bg-gradient-to-r from-emerald-800 to-emerald-600 p-5 sm:p-6 text-white flex items-center justify-between gap-4 overflow-hidden">
+        <div class="max-w-xl">
+            <p class="text-xs font-semibold uppercase tracking-wider text-emerald-100">Ruang Mentor</p>
+            <h2 class="mt-1 text-xl sm:text-2xl font-extrabold">Halo, {{ $mentor->full_name }}!</h2>
+            <p class="mt-2 text-xs sm:text-sm text-emerald-50">Dampingi proses belajar dan rayakan kemajuan setiap siswa.</p>
+        </div>
+        <img src="{{ asset('images/saung-classroom.svg') }}" alt="" class="hidden sm:block w-40 lg:w-52 rounded-2xl">
+    </div>
+
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {{-- Kolom Kiri: Jadwal Mengajar Hari Ini & Mendatang --}}
         <div class="lg:col-span-4 space-y-6">
@@ -66,7 +75,7 @@
                         </a>
                     @empty
                         <div class="p-6 text-center text-sm text-slate-500">
-                            Tidak ada jadwal sesi mengajar hari ini.
+                            Belum ada jadwal mengajar hari ini.
                         </div>
                     @endforelse
                 </div>
@@ -296,7 +305,7 @@
             @else
                 <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center">
                     <p class="font-bold text-slate-800">Tidak Ada Sesi Mengajar Hari Ini</p>
-                    <p class="text-sm text-slate-500 mt-1">Silakan cek jadwal mendatang di sebelah kiri atau hubungi Admin untuk penjadwalan sesi.</p>
+                    <p class="text-sm text-slate-500 mt-1">Pilih jadwal di sebelah kiri atau minta Admin membuat sesi baru.</p>
                 </div>
             @endif
         </div>
@@ -329,7 +338,7 @@
                         </label>
                         <textarea name="materi_dikuasai" rows="3" required
                                   x-model="form.materi_dikuasai"
-                                  placeholder="Tulis materi yang sudah dipahami siswa hari ini..."
+                                  placeholder="Materi yang dipelajari hari ini"
                                   class="w-full rounded-xl border-slate-300 text-sm focus:border-emerald-500 focus:ring-emerald-500"></textarea>
                     </div>
 
@@ -339,7 +348,7 @@
                         </label>
                         <textarea name="area_perbaikan" rows="2"
                                   x-model="form.area_perbaikan"
-                                  placeholder="Bagian materi yang masih perlu dilatih (opsional)"
+                                  placeholder="Materi yang masih perlu dilatih"
                                   class="w-full rounded-xl border-slate-300 text-sm focus:border-emerald-500 focus:ring-emerald-500"></textarea>
                     </div>
 
@@ -366,7 +375,7 @@
                             </label>
                             <textarea name="remedial_note" rows="2"
                                       x-model="form.remedial_note"
-                                      placeholder="Saran jadwal atau materi penguatan..."
+                                      placeholder="Saran latihan atau jadwal"
                                       class="w-full rounded-xl border-amber-300 bg-white text-sm focus:border-amber-500 focus:ring-amber-500"></textarea>
                         </div>
                     </div>

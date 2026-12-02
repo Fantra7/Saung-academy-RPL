@@ -2,7 +2,7 @@
 
 @section('title', 'Kelas & Program')
 @section('header', 'Kelas & Program Belajar')
-@section('subheader', 'Atur mata pelajaran, mentor pengajar, biaya, dan jumlah sesi')
+@section('subheader', 'Atur mata pelajaran, mentor, biaya, dan jumlah pertemuan')
 
 @section('content')
 <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -79,7 +79,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6" class="px-5 py-8 text-center text-slate-500">Belum ada kelas tersedia.</td>
+                        <td colspan="6" class="px-5 py-8 text-center text-slate-500">Belum ada kelas. Tambahkan kelas pertama Anda.</td>
                     </tr>
                 @endforelse
             </tbody>

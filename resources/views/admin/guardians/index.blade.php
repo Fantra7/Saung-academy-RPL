@@ -2,12 +2,12 @@
 
 @section('title', 'Orang Tua / Wali')
 @section('header', 'Data Orang Tua / Wali')
-@section('subheader', 'Kelola akun login orang tua dan hubungan ke siswa')
+@section('subheader', 'Kelola akun orang tua dan siswa yang terhubung')
 
 @section('content')
 <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
     <form method="GET" action="{{ route('admin.guardians.index') }}" class="flex items-center gap-2 flex-1">
-        <input type="text" name="search" value="{{ $search }}" placeholder="Cari nama, no HP, atau email..."
+        <input type="text" name="search" value="{{ $search }}" placeholder="Cari nama, HP, atau email"
                class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm w-full sm:w-72 focus:outline-none focus:ring-2 focus:ring-emerald-500">
         <button type="submit" class="px-4 py-2 rounded-xl bg-slate-800 text-white text-sm font-semibold hover:bg-slate-900 transition cursor-pointer">
             Cari

@@ -10,7 +10,7 @@
 
         <div>
             <label class="block text-sm font-semibold text-slate-700 mb-1.5">Nama Kelas / Program *</label>
-            <input type="text" name="name" value="{{ old('name') }}" required placeholder="Matematika SD Kelas 5"
+            <input type="text" name="name" value="{{ old('name') }}" required placeholder="Nama kelas"
                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
         </div>
 
@@ -58,7 +58,7 @@
 
         <div>
             <label class="block text-sm font-semibold text-slate-700 mb-1.5">Informasi Jadwal</label>
-            <input type="text" name="schedule_info" value="{{ old('schedule_info') }}" placeholder="Senin & Rabu, 15:00 - 16:30 WIB"
+            <input type="text" name="schedule_info" value="{{ old('schedule_info') }}" placeholder="Senin & Rabu, 15.00–16.30"
                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
         </div>
 

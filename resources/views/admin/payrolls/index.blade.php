@@ -2,7 +2,7 @@
 
 @section('title', 'Slip Gaji & Pencairan Mentor')
 @section('header', 'Slip Gaji & Pencairan Honor Mentor')
-@section('subheader', 'Hitung honor mengajar per sesi, terbitkan slip gaji, dan catat pencairan dana')
+@section('subheader', 'Hitung honor per sesi, buat slip, dan catat pembayarannya')
 
 @section('content')
 <div x-data="{
@@ -182,7 +182,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor Rekening</label>
-                        <input type="text" name="account_number" placeholder="Nomor rekening mentor"
+                        <input type="text" name="account_number" placeholder="Nomor rekening"
                                class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
                     </div>
                 </div>
@@ -215,12 +215,12 @@
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Rekening Tujuan Mentor</label>
                     <input type="text" name="account_number" :value="selected?.account_number !== '-' ? selected?.account_number : ''"
-                           placeholder="Masukkan nomor rekening tujuan"
+                           placeholder="Nomor rekening tujuan"
                            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor Referensi Transfer / Bukti Cair</label>
-                    <input type="text" name="disbursement_reference" required placeholder="Nomor referensi transaksi pencairan"
+                    <input type="text" name="disbursement_reference" required placeholder="Nomor referensi pencairan"
                            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
                 </div>
                 <div class="pt-2 flex justify-end gap-2">

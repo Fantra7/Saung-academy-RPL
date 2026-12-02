@@ -5,6 +5,15 @@
 @section('subheader', 'Ringkasan aktivitas belajar & absensi Saung Academy hari ini')
 
 @section('content')
+<div class="mb-6 rounded-3xl bg-gradient-to-r from-emerald-800 to-emerald-600 p-5 sm:p-6 text-white flex items-center justify-between gap-4 overflow-hidden">
+    <div class="max-w-xl">
+        <p class="text-xs font-semibold uppercase tracking-wider text-emerald-100">Saung Academy</p>
+        <h2 class="mt-1 text-xl sm:text-2xl font-extrabold">Pantau belajar, dukung setiap kemajuan.</h2>
+        <p class="mt-2 text-xs sm:text-sm text-emerald-50">Lihat jadwal kelas dan perkembangan siswa hari ini.</p>
+    </div>
+    <img src="{{ asset('images/saung-learning-progress.svg') }}" alt="" class="hidden sm:block w-40 lg:w-52 rounded-2xl">
+</div>
+
 {{-- Stat Cards --}}
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
     <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5">

@@ -20,17 +20,35 @@
                 </div>
             </div>
 
-            <form method="POST" action="{{ route('logout') }}">
-                @csrf
-                <button type="submit"
-                        class="px-3.5 py-1.5 rounded-xl bg-stone-100 hover:bg-rose-50 text-slate-700 hover:text-rose-700 text-xs font-semibold transition cursor-pointer">
-                    Keluar
-                </button>
-            </form>
+            <div class="flex items-center gap-2">
+                @if (auth()->user()->avatar_url)
+                    <img src="{{ auth()->user()->avatar_url }}" alt="Foto profil {{ auth()->user()->name }}" class="w-9 h-9 rounded-full object-cover">
+                @else
+                    <div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 2)) }}</div>
+                @endif
+                <a href="{{ route('profile.edit') }}" class="hidden sm:inline text-xs font-semibold text-emerald-700 hover:text-emerald-800">Profil &amp; Foto</a>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-stone-100 hover:bg-rose-50 text-slate-700 hover:text-rose-700 text-xs font-semibold cursor-pointer">Keluar</button>
+                </form>
+            </div>
         </div>
     </header>
 
     <main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
+        @if (session('success'))
+            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-sm text-emerald-800" role="status">{{ session('success') }}</div>
+        @endif
+
+        <div class="rounded-3xl bg-gradient-to-r from-emerald-800 to-emerald-600 p-4 sm:p-5 text-white flex items-center justify-between gap-4 overflow-hidden">
+            <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-emerald-100">Ruang Belajar Siswa</p>
+                <h2 class="mt-1 text-lg sm:text-xl font-extrabold">Terus bertumbuh, satu pelajaran setiap hari.</h2>
+                <p class="mt-1 text-xs text-emerald-50">Kartu presensi dan capaian belajarmu siap dilihat di sini.</p>
+            </div>
+            <img src="{{ asset('images/saung-qr-attendance.svg') }}" alt="" class="hidden sm:block w-36 rounded-2xl">
+        </div>
+
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {{-- Kolom Kiri: Kartu QR Presensi Digital --}}
             <div class="lg:col-span-4 space-y-5">
@@ -56,7 +74,7 @@
                         </p>
                     @else
                         <div class="my-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-800">
-                            Kartu QR belum aktif. Silakan hubungi admin Saung Academy.
+                            Kartu QR belum aktif. Hubungi Admin Saung Academy untuk bantuan.
                         </div>
                     @endif
                 </div>
@@ -154,7 +172,7 @@
                                 @if ($note->need_remedial)
                                     <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
                                         <span class="font-bold">Jadwal Penguatan:</span>
-                                        {{ $note->remedial_note ?: 'Silakan ikuti sesi penguatan materi bersama mentor pada pertemuan berikutnya.' }}
+                                        {{ $note->remedial_note ?: 'Mentor akan mengajakmu mengulang materi di pertemuan berikutnya.' }}
                                     </div>
                                 @endif
                             </div>
@@ -198,7 +216,7 @@
                                     <p class="text-xs text-slate-500">{{ $up->topic ?: 'Materi menyusul' }}</p>
                                 </div>
                             @empty
-                                <div class="p-5 text-xs text-slate-500 text-center">Belum ada jadwal mendatang.</div>
+                                <div class="p-5 text-xs text-slate-500 text-center">Belum ada jadwal berikutnya.</div>
                             @endforelse
                         </div>
                     </div>
@@ -206,5 +224,17 @@
             </div>
         </div>
     </main>
+    <footer class="no-print border-t border-stone-200 bg-white py-4">
+        <div class="max-w-5xl mx-auto px-4 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
+            <nav class="flex items-center gap-4 font-semibold">
+                <a href="{{ route('student.dashboard') }}" class="hover:text-emerald-700">Dashboard</a>
+                <a href="{{ route('profile.edit') }}" class="hover:text-emerald-700">Profil &amp; Foto</a>
+                <a href="{{ route('home') }}" class="hover:text-emerald-700">Beranda Utama</a>
+            </nav>
+            <div x-data="{ date: '', time: '', updateClock() { const now = new Date(); this.date = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' }).format(now); this.time = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(now); } }" x-init="updateClock(); setInterval(() => updateClock(), 1000)">
+                <span x-text="date"></span> &bull; <span x-text="time"></span> WIB
+            </div>
+        </div>
+    </footer>
 </body>
 </html>

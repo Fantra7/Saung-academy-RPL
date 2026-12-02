@@ -2,7 +2,7 @@
 
 @section('title', 'Cetak ID Card - ' . $student->full_name)
 @section('header', 'Cetak ID Card Siswa')
-@section('subheader', 'Pratinjau kartu identitas fisik dengan QR Code unik siap cetak atau simpan PDF')
+@section('subheader', 'Pratinjau dan cetak kartu QR siswa')
 
 @section('content')
 <div class="no-print mb-6 flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl border border-slate-200 p-4">
@@ -92,7 +92,7 @@
             </div>
             <div class="flex gap-2.5">
                 <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center shrink-0">2</span>
-                <p>Orang tua/wali akan otomatis menerima notifikasi kehadiran secara real-time setiap kali kartu dipindai.</p>
+                <p>Orang tua atau wali mendapat kabar setiap kali kartu siswa dipindai.</p>
             </div>
             <div class="flex gap-2.5">
                 <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center shrink-0">3</span>

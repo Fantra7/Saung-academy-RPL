@@ -160,17 +160,6 @@
                            class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm sm:text-base transition">
                             Lihat Daftar Kelas
                         </a>
-                        @auth
-                            <a href="{{ $dashboardRoute }}"
-                               class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white hover:bg-stone-50 text-slate-800 border border-stone-300 font-semibold text-sm sm:text-base transition">
-                                Ke Ruang {{ $roleLabel }}
-                            </a>
-                        @else
-                            <a href="{{ route('login') }}"
-                               class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white hover:bg-stone-50 text-slate-800 border border-stone-300 font-semibold text-sm sm:text-base transition">
-                                Masuk (Siswa / Orang Tua / Mentor)
-                            </a>
-                        @endauth
                     </div>
 
                     {{-- Quick Stats --}}
@@ -196,6 +185,7 @@
 
                 {{-- Pratinjau Kartu Status Orang Tua --}}
                 <div class="lg:col-span-5">
+                    <img src="{{ asset('images/saung-classroom.svg') }}" alt="Ilustrasi suasana belajar bersama mentor di Saung Academy" class="w-full max-w-md mx-auto mb-5 rounded-3xl border border-emerald-100 shadow-sm">
                     <div class="bg-white rounded-3xl border border-stone-200 shadow-lg p-5 sm:p-6 max-w-md mx-auto">
                         <div class="flex items-center justify-between pb-4 border-b border-stone-100">
                             <div class="flex items-center gap-2.5">
@@ -251,6 +241,10 @@
                 </p>
             </div>
 
+            <div class="max-w-3xl mx-auto mb-10 rounded-3xl overflow-hidden border border-emerald-100 shadow-sm">
+                <img src="{{ asset('images/saung-learning-progress.svg') }}" alt="Ilustrasi perkembangan belajar siswa yang dapat dipantau orang tua" class="w-full h-auto">
+            </div>
+
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div class="p-6 rounded-3xl bg-stone-50 border border-stone-200/80">
                     <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center mb-4">
@@ -293,7 +287,7 @@
                     <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Program &amp; Kelas</span>
                     <h2 class="mt-1.5 text-2xl sm:text-3xl font-extrabold text-slate-900">Pilihan Kelas Sesuai Jenjang Sekolah</h2>
                     <p class="mt-2 text-sm text-slate-600">
-                        Saring daftar kelas di bawah ini berdasarkan tingkat pendidikan siswa.
+                        Pilih jenjang untuk melihat kelas yang sesuai.
                     </p>
                 </div>
 
@@ -378,7 +372,7 @@
                     </div>
                 @empty
                     <div class="col-span-full bg-white rounded-3xl border border-stone-200 p-10 text-center text-sm text-slate-500">
-                        Belum ada kelas aktif yang ditampilkan.
+                        Kelas akan muncul di sini setelah tersedia.
                     </div>
                 @endforelse
             </div>
@@ -394,6 +388,10 @@
                 <p class="mt-3 text-sm sm:text-base text-slate-600">
                     Pencatatan kehadiran dibuat ringkas agar jam belajar tidak terpotong urusan administrasi.
                 </p>
+            </div>
+
+            <div class="max-w-xl mx-auto mb-8">
+                <img src="{{ asset('images/saung-qr-attendance.svg') }}" alt="Ilustrasi kartu QR siswa yang dipindai untuk mencatat presensi" class="w-full h-auto rounded-3xl border border-stone-200 shadow-sm">
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
@@ -451,7 +449,7 @@
     {{-- Footer --}}
     <footer id="kontak" class="bg-slate-900 text-slate-300 pt-12 pb-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-slate-800">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
                 <div>
                     <div class="flex items-center gap-2.5 mb-3">
                         <div class="w-9 h-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-bold text-sm">SA</div>
@@ -461,34 +459,41 @@
                         </div>
                     </div>
                     <p class="text-xs text-slate-400 leading-relaxed max-w-sm">
-                        Ruang bimbingan belajar untuk jenjang TK, SD, SMP, dan SMA/SMK dengan pencatatan presensi QR dan laporan perkembangan siswa bagi orang tua.
+                        Bimbingan belajar untuk TK hingga SMA/SMK, lengkap dengan presensi QR dan kabar belajar untuk orang tua.
                     </p>
+                    <p class="mt-4 text-xs text-slate-400">Senin–Sabtu, 08.00–20.00 WIB</p>
+                    <a href="mailto:info@saungacademy.id" class="mt-1 inline-block text-xs text-emerald-300 hover:text-emerald-200">info@saungacademy.id</a>
                 </div>
 
                 <div>
-                    <h4 class="font-bold text-white text-sm mb-3">Lokasi &amp; Kontak</h4>
+                    <h4 class="font-bold text-white text-sm mb-3">Navigasi Cepat</h4>
                     <ul class="space-y-2 text-xs text-slate-400">
-                        <li>Alamat: Saung Belajar Utama, Jl. Pendidikan No. 12, Indonesia</li>
-                        <li>Jam Operasional: Senin &ndash; Minggu, 08.00 &ndash; 17.00 WIB</li>
-                        <li>WhatsApp Admin: 0812-0000-0001</li>
-                        <li>Email: info@saungacademy.id</li>
+                        <li><a href="#tentang" class="hover:text-emerald-300 transition">Tentang Kami</a></li>
+                        <li><a href="#program" class="hover:text-emerald-300 transition">Program &amp; Kelas</a></li>
+                        <li><a href="#cara-kerja" class="hover:text-emerald-300 transition">Alur Presensi</a></li>
                     </ul>
                 </div>
 
                 <div>
-                    <h4 class="font-bold text-white text-sm mb-3">Akses Cepat</h4>
+                    <h4 class="font-bold text-white text-sm mb-3">Akses Portal</h4>
                     <ul class="space-y-2 text-xs text-slate-400">
-                        <li><a href="{{ route('login') }}" class="hover:text-emerald-400 transition">Masuk Akun (Siswa / Orang Tua / Mentor / Admin)</a></li>
-                        <li><button type="button" @click="qrModalOpen = true" class="hover:text-emerald-400 transition cursor-pointer">Cek Status Kartu QR</button></li>
-                        <li class="pt-2 text-slate-300 font-medium">
-                            Dikembangkan oleh Tim Zingiber &mdash; Saung Academy
-                        </li>
+                        <li><a href="{{ route('login') }}" class="hover:text-emerald-300 transition">Login Portal</a></li>
+                        <li><button type="button" @click="qrModalOpen = true" class="hover:text-emerald-300 transition cursor-pointer">Cek Kartu QR</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white text-sm mb-3">Layanan Cepat</h4>
+                    <ul class="space-y-2 text-xs text-slate-400">
+                        <li><a href="mailto:info@saungacademy.id" class="hover:text-emerald-300 transition">Hubungi Saung Academy</a></li>
+                        <li><button type="button" @click="window.scrollTo({ top: 0, behavior: 'smooth' })" class="hover:text-emerald-300 transition">Kembali ke Atas ↑</button></li>
                     </ul>
                 </div>
             </div>
 
             <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-                <p>&copy; {{ date('Y') }} Saung Academy. By Zingiber.</p>
+                <p>&copy; {{ date('Y') }} Saung Academy &mdash; Tim Zingiber</p>
+                <span>Belajar Nyaman, Terpantau Aman</span>
             </div>
         </div>
     </footer>
@@ -507,7 +512,7 @@
                 Masukkan kode kartu siswa untuk melihat status kelas terkini, atau pindai langsung QR Code pada kartu menggunakan kamera ponsel.
             </p>
             <form @submit.prevent="goCheckQr()" class="space-y-3">
-                <input type="text" x-model="qrInput" required placeholder="Ketik kode kartu siswa..."
+                <input type="text" x-model="qrInput" required placeholder="Masukkan kode kartu siswa"
                        class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600">
                 <div class="flex items-center justify-end gap-2">
                     <button type="button" @click="qrModalOpen = false"

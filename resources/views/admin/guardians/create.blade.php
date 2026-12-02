@@ -2,11 +2,11 @@
 
 @section('title', 'Tambah Orang Tua')
 @section('header', 'Tambah Orang Tua / Wali')
-@section('subheader', 'Otomatis membuat akun login Portal Orang Tua')
+@section('subheader', 'Buat akun dan hubungkan dengan siswa')
 
 @section('content')
 <div class="max-w-3xl bg-white rounded-2xl border border-slate-200 p-6">
-    <form method="POST" action="{{ route('admin.guardians.store') }}" class="space-y-5">
+    <form method="POST" action="{{ route('admin.guardians.store') }}" class="space-y-5" x-data="{ showPassword: false }">
         @csrf
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -28,21 +28,24 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
                 <label class="block text-sm font-semibold text-slate-700 mb-1.5">No. WhatsApp / HP *</label>
-                <input type="text" name="phone" value="{{ old('phone') }}" required placeholder="0812..."
+                <input type="text" name="phone" value="{{ old('phone') }}" required placeholder="0812xxxxxxxx"
                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
             </div>
             <div>
                 <label class="block text-sm font-semibold text-slate-700 mb-1.5">Email Login *</label>
-                <input type="email" name="email" value="{{ old('email') }}" required placeholder="ortu@email.com"
+                <input type="email" name="email" value="{{ old('email') }}" required placeholder="nama@email.com"
                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
             </div>
         </div>
 
         <div>
-            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Password Awal *</label>
-            <input type="password" name="password" value="password" required
-                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
-            <p class="text-xs text-slate-400 mt-1">Default diisi "password" (min. 6 karakter).</p>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Kata Sandi Awal *</label>
+            <div class="relative">
+                <input :type="showPassword ? 'text' : 'password'" name="password" required placeholder="Buat kata sandi"
+                       class="w-full px-3.5 py-2.5 pr-12 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <button type="button" @click="showPassword = !showPassword" :aria-label="showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'" :title="showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'" class="absolute inset-y-0 right-3 flex items-center text-slate-400 hover:text-slate-600 transition"><svg x-show="!showPassword" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M2.036 12.322a1 1 0 010-.644C3.423 7.51 7.364 4.5 12 4.5s8.577 3.01 9.964 7.178a1 1 0 010 .644C20.577 16.49 16.636 19.5 12 19.5s-8.577-3.01-9.964-7.178Z"/><circle cx="12" cy="12" r="3" stroke-width="1.8"/></svg><svg x-show="showPassword" x-cloak class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m3 3 18 18M10.584 10.587a2 2 0 002.828 2.828M9.88 5.09A10.7 10.7 0 0112 4.875c4.636 0 8.577 3.01 9.964 7.178a1 1 0 01-.06.77 10.9 10.9 0 01-3.04 3.98M6.228 6.23a10.9 10.9 0 00-4.192 5.448 1 1 0 000 .644 10.9 10.9 0 004.193 5.448A10.7 10.7 0 0012 19.125c.74 0 1.45-.075 2.13-.218"/></svg></button>
+            </div>
+            <p class="text-xs text-slate-400 mt-1">Minimal 6 karakter.</p>
         </div>
 
         <div class="pt-4 border-t border-slate-200">
@@ -65,7 +68,7 @@
                         </div>
                     </label>
                 @empty
-                    <p class="text-xs text-slate-500 col-span-2">Belum ada siswa terdaftar.</p>
+                    <p class="text-xs text-slate-500 col-span-2">Belum ada siswa untuk dihubungkan.</p>
                 @endforelse
             </div>
         </div>

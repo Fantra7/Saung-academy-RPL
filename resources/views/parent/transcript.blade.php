@@ -118,7 +118,7 @@
                         @empty
                             <tr>
                                 <td colspan="4" class="py-6 px-4 text-center text-slate-500">
-                                    Belum ada data evaluasi mentor yang tercatat.
+                                    Mentor belum menambahkan catatan evaluasi.
                                 </td>
                             </tr>
                         @endforelse

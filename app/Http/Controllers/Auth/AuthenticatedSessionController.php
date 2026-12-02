@@ -18,7 +18,10 @@ class AuthenticatedSessionController extends Controller
             return redirect()->intended($this->redirectPathFor(Auth::user()));
         }
 
-        return view('auth.login');
+        $role = request()->query('role', 'student');
+        $role = in_array($role, ['student', 'parent', 'mentor', 'admin'], true) ? $role : 'student';
+
+        return view('auth.login', compact('role'));
     }
 
     public function store(Request $request): RedirectResponse

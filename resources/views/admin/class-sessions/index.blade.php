@@ -2,7 +2,7 @@
 
 @section('title', 'Sesi Pertemuan')
 @section('header', 'Jadwal Sesi Pertemuan')
-@section('subheader', 'Kelola jadwal sesi harian yang menjadi pusat absensi QR Code')
+@section('subheader', 'Atur jadwal sesi dan presensi QR siswa')
 
 @section('content')
 <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 mb-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">

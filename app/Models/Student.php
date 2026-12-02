@@ -12,11 +12,13 @@ class Student extends Model
     use SoftDeletes;
 
     protected $fillable = [
+        'user_id',
         'nis',
         'full_name',
         'nickname',
         'education_level',
         'grade',
+        'school_name',
         'status',
         'photo',
     ];

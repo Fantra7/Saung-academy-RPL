@@ -16,6 +16,7 @@ class Mentor extends Model
         'full_name',
         'specialty',
         'phone',
+        'education',
         'bio',
     ];
 

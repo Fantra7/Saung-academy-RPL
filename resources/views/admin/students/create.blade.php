@@ -2,7 +2,7 @@
 
 @section('title', 'Tambah Siswa')
 @section('header', 'Tambah Siswa Baru')
-@section('subheader', 'ID Card dengan QR Code unik akan dibuat otomatis saat siswa disimpan')
+@section('subheader', 'Kartu QR siswa dibuat saat data disimpan')
 
 @section('content')
 <div class="max-w-3xl bg-white rounded-2xl border border-slate-200 p-6">
@@ -75,7 +75,7 @@
                         </label>
                     </label>
                 @empty
-                    <p class="text-xs text-slate-500 col-span-2">Belum ada data orang tua. Tambahkan di menu Orang Tua / Wali.</p>
+                    <p class="text-xs text-slate-500 col-span-2">Belum ada data orang tua. Tambahkan lewat menu Orang Tua / Wali.</p>
                 @endforelse
             </div>
         </div>

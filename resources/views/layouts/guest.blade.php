@@ -13,7 +13,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-stone-100/80 text-slate-800 antialiased min-h-screen flex flex-col justify-center items-center p-4 sm:p-6">
-    <div class="w-full max-w-4xl">
+    <div class="w-full max-w-5xl">
         @yield('content')
 
         <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 px-1">

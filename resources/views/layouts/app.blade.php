@@ -153,14 +153,19 @@
             {{-- User Info Footer --}}
             <div class="p-3 border-t border-slate-200 bg-slate-50/70">
                 <div class="flex items-center gap-3 px-2 py-2">
-                    <div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm shrink-0">
-                        {{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 2)) }}
-                    </div>
+                    @if (auth()->user()->avatar_url)
+                        <img src="{{ auth()->user()->avatar_url }}" alt="Foto profil {{ auth()->user()->name }}" class="w-9 h-9 rounded-full object-cover shrink-0">
+                    @else
+                        <div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm shrink-0">
+                            {{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 2)) }}
+                        </div>
+                    @endif
                     <div class="min-w-0 flex-1">
                         <p class="text-sm font-semibold text-slate-800 truncate">{{ auth()->user()->name }}</p>
                         <p class="text-xs text-slate-500 truncate">{{ auth()->user()->email }}</p>
                     </div>
                 </div>
+                <a href="{{ route('profile.edit') }}" class="mx-2 inline-flex text-xs font-semibold text-emerald-700 hover:text-emerald-800">Profil &amp; Foto</a>
                 <form method="POST" action="{{ route('logout') }}" class="mt-2">
                     @csrf
                     <button type="submit"
@@ -199,6 +204,13 @@
                     <span class="hidden md:inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-medium text-slate-600">
                         {{ now()->translatedFormat('d M Y') }}
                     </span>
+                    <a href="{{ route('profile.edit') }}" title="Profil &amp; Foto" aria-label="Profil &amp; Foto" class="rounded-full ring-2 ring-transparent hover:ring-emerald-200">
+                        @if (auth()->user()->avatar_url)
+                            <img src="{{ auth()->user()->avatar_url }}" alt="" class="w-9 h-9 rounded-full object-cover">
+                        @else
+                            <span class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xs">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 2)) }}</span>
+                        @endif
+                    </a>
                 </div>
             </header>
 
@@ -239,6 +251,27 @@
 
                 @yield('content')
             </main>
+
+            <footer class="no-print mt-auto border-t border-slate-200 bg-white px-4 sm:px-6 py-4">
+                <div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                    <nav class="flex flex-wrap items-center gap-x-4 gap-y-2 font-semibold text-slate-600" aria-label="Pintasan sistem">
+                        @if (auth()->user()->isAdmin())
+                            <a href="{{ route('admin.dashboard') }}" class="hover:text-emerald-700">Dashboard</a>
+                        @elseif (auth()->user()->isMentor())
+                            <a href="{{ route('mentor.dashboard') }}" class="hover:text-emerald-700">Dashboard</a>
+                        @elseif (auth()->user()->isParent())
+                            <a href="{{ route('parent.dashboard') }}" class="hover:text-emerald-700">Dashboard</a>
+                        @else
+                            <a href="{{ route('student.dashboard') }}" class="hover:text-emerald-700">Dashboard</a>
+                        @endif
+                        <a href="{{ route('profile.edit') }}" class="hover:text-emerald-700">Profil &amp; Foto</a>
+                        <a href="{{ route('home') }}" class="hover:text-emerald-700">Beranda Utama</a>
+                    </nav>
+                    <div x-data="{ date: '', time: '', updateClock() { const now = new Date(); this.date = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' }).format(now); this.time = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(now); } }" x-init="updateClock(); setInterval(() => updateClock(), 1000)" class="text-slate-500 sm:text-right">
+                        <span x-text="date"></span> &bull; <span x-text="time"></span> WIB
+                    </div>
+                </div>
+            </footer>
         </div>
     </div>
 

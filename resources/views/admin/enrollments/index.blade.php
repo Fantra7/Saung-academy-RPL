@@ -2,7 +2,7 @@
 
 @section('title', 'Pendaftaran Kelas')
 @section('header', 'Pendaftaran Siswa ke Kelas')
-@section('subheader', 'Kelola daftar peserta aktif pada masing-masing kelas/program')
+@section('subheader', 'Atur siswa yang ikut di setiap kelas')
 
 @section('content')
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -117,7 +117,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="4" class="px-5 py-8 text-center text-slate-500">Belum ada data pendaftaran.</td>
+                                <td colspan="4" class="px-5 py-8 text-center text-slate-500">Belum ada siswa yang didaftarkan ke kelas.</td>
                             </tr>
                         @endforelse
                     </tbody>

@@ -1,6 +1,6 @@
 # Saung Academy — Sistem Manajemen Bimbingan Belajar, Absensi QR & Pemantauan Orang Tua
 
-**Saung Academy** adalah aplikasi berbasis web dan *Progressive Web App* (PWA) yang dirancang untuk mendigitalisasi operasional bimbingan belajar mulai dari jenjang TK/SD, SMP, hingga SMA/SMK. Sistem ini menghubungkan **Admin**, **Mentor**, **Orang Tua/Wali**, dan **Siswa** dalam satu platform terpadu mencakup presensi berbasis Kartu ID QR, pelaporan capaian belajar harian, pembayaran biaya belajar, hingga penggajian mentor.
+**Saung Academy** adalah aplikasi berbasis web dan *Progressive Web App* (PWA) untuk mengelola operasional bimbingan belajar mulai dari jenjang TK/SD, SMP, hingga SMA/SMK. Aplikasi ini menghubungkan **Admin**, **Mentor**, **Orang Tua/Wali**, dan **Siswa** dalam satu sistem—mencakup pendaftaran mandiri, absensi berbasis Kartu ID QR, catatan belajar harian, pembayaran tagihan kelas, hingga penggajian mentor.
 
 Dikembangkan oleh **Tim Zingiber** untuk memenuhi kebutuhan sistem informasi akademik dan dokumentasi *Software Requirements Specification* (SRS) Rekayasa Perangkat Lunak.
 
@@ -25,8 +25,8 @@ Berdasarkan dokumen **Laporan SRS RPL — Tim Zingiber**, berikut spesifikasi pe
 | :--- | :--- |
 | **OS** | Windows 10/11 |
 | **Code Editor** | Visual Studio Code |
-| **Bahasa Pemrograman** | PHP / JavaScript |
-| **Framework** | Laravel (Laravel 13, Tailwind CSS, Alpine.js) |
+| **Bahasa Pemrograman** | PHP 8.5 / JavaScript |
+| **Framework** | Laravel 13 (`13.44`), Tailwind CSS v4, Alpine.js, Vite |
 | **Database** | PostgreSQL (`db_saung_academy`) |
 
 ### 3. Spesifikasi Server
@@ -42,29 +42,33 @@ Spesifikasi server merupakan kebutuhan perangkat keras dan perangkat lunak untuk
 
 ---
 
-## Fitur Utama Berdasarkan Peran
+## Fitur Utama Sistem
 
-### 1. Admin
-* **Manajemen Data Master & Akademik:** Mengelola data siswa, orang tua/wali, mentor, mata pelajaran, program kelas, pendaftaran siswa ke kelas (*enrollments*), dan jadwal sesi pertemuan.
+### 1. Pendaftaran Mandiri & Manajemen Profil
+* **Registrasi Pengguna Baru (`/register`):** Pendaftaran mandiri untuk peran **Siswa Baru**, **Orang Tua/Wali**, dan **Mentor**. Pendaftaran siswa baru otomatis menerbitkan Nomor Induk Siswa (NIS), kartu identitas QR digital, serta pendaftaran kelas pilihan.
+* **Pengaturan Profil & Foto (`/profile`):** Seluruh peran (Admin, Mentor, Orang Tua, dan Siswa) dapat mengunggah foto profil dengan pratinjau langsung, memperbarui nama akun, serta mengganti kata sandi.
+
+### 2. Admin
+* **Manajemen Data Master & Akademik:** Mengelola data siswa, orang tua/wali, mentor, mata pelajaran, program kelas, pendaftaran siswa (*enrollments*), dan jadwal sesi pertemuan.
 * **Cetak Kartu ID QR Siswa:** Menerbitkan kode QR unik (UUID) secara otomatis untuk setiap siswa lengkap dengan halaman cetak kartu identitas.
 * **QR Scanner Absensi:** Memindai kartu QR siswa melalui kamera perangkat maupun input manual/scanner USB untuk mencatat *Check-In* dan *Check-Out*.
-* **Laporan & Rekap Kehadiran:** Filter rekap absensi berdasarkan rentang tanggal dan kelas, ekspor ke format CSV/Excel, serta cetak laporan.
+* **Otomatisasi Notifikasi Kelas Berakhir (*Scheduler*):** Mengecek sesi kelas yang melewati jam selesai (`end_time`) setiap menit secara otomatis, melakukan *auto check-out*, dan mengirim notifikasi siap jemput ke akun Orang Tua.
 * **Manajemen Pembayaran Siswa:** Membuat tagihan satuan maupun menerbitkan tagihan bulanan massal, memeriksa bukti transfer orang tua, dan memverifikasi status **Lunas**.
 * **Slip Gaji & Pencairan Honor Mentor:** Menghitung honor mengajar berdasarkan jumlah sesi, menambahkan bonus/potongan, menerbitkan slip gaji, serta mencatat pencairan dana ke rekening mentor.
 
-### 2. Mentor / Guru
+### 3. Mentor / Guru
 * **Manajemen Sesi Kelas:** Membuka sesi pertemuan harian, mencatat topik materi yang diajarkan, mengelola presensi peserta didik, dan menutup sesi.
 * **Laporan & Capaian Siswa:** Mengisi evaluasi per pertemuan meliputi materi yang dikuasai, area perbaikan, skor pemahaman (`1–100`), serta rekomendasi jadwal klinik penguatan/remedial.
 * **Slip Gaji & Honor:** Melihat rincian slip gaji per periode, memantau status pencairan honor, dan mencetak slip gaji.
 
-### 3. Orang Tua / Wali (Portal PWA)
-* **Live Status Card (*Auto-Refresh*):** Memantau status kehadiran anak secara langsung di HP (*Sedang Aktif Belajar*, *Siap Dijemput*, atau jadwal kelas berikutnya).
-* **Pusat Notifikasi:** Menerima pemberitahuan otomatis saat anak melakukan *Check-In*, *Check-Out*, maupun saat kelas selesai.
-* **Cek Publik Kartu QR (`/cek-siswa/{uuid}`):** Memeriksa status kehadiran cepat dengan memindai QR pada kartu fisik siswa tanpa harus masuk terlebih dahulu.
+### 4. Orang Tua / Wali (Portal PWA)
+* **Live Status Card (*Auto-Refresh*):** Memantau status kehadiran anak secara langsung di ponsel (*Sedang Aktif Belajar*, *Siap Dijemput*, atau jadwal kelas berikutnya).
+* **Pusat Notifikasi:** Menerima pemberitahuan otomatis saat anak melakukan *Check-In*, *Check-Out*, maupun saat jam kelas berakhir.
+* **Cek Publik Kartu QR (`/cek-siswa/{uuid}`):** Memeriksa status kehadiran cepat dengan memindai QR pada kartu fisik siswa tanpa perlu masuk terlebih dahulu.
 * **Rapor Perkembangan (*Transcript Report*):** Melihat catatan evaluasi mentor per pertemuan dan mencetak laporan perkembangan dalam format PDF.
 * **Pembayaran Belajar:** Melihat rincian tagihan, mengirim konfirmasi pembayaran (Transfer Bank, QRIS, atau Tunai) beserta bukti bayar, dan mencetak kuitansi resmi berstatus **LUNAS**.
 
-### 4. Siswa (Ruang Belajar Siswa)
+### 5. Siswa (Ruang Belajar Siswa)
 * **Login Fleksibel:** Masuk ke portal menggunakan **NIS** maupun **Email** siswa.
 * **Kartu Presensi Digital:** Menampilkan kode QR pribadi langsung dari layar ponsel untuk dipindai saat tiba dan pulang kelas.
 * **Jadwal & Catatan Evaluasi:** Melihat jadwal kelas hari ini, jadwal pertemuan berikutnya, riwayat kehadiran, serta skor dan catatan masukan dari mentor.

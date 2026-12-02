@@ -2,7 +2,7 @@
 
 @section('title', 'Pembayaran Belajar')
 @section('header', 'Pembayaran Biaya Belajar')
-@section('subheader', 'Rincian tagihan kelas anak, konfirmasi pembayaran, dan bukti lunas')
+@section('subheader', 'Lihat tagihan kelas anak dan kirim bukti pembayaran')
 
 @section('content')
 <div x-data="{
@@ -138,7 +138,7 @@
                 </div>
             @empty
                 <div class="p-8 text-center text-sm text-slate-500">
-                    Belum ada tagihan biaya belajar untuk akun ini.
+                    Belum ada tagihan untuk akun ini.
                 </div>
             @endforelse
         </div>
@@ -174,7 +174,7 @@
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor Referensi / Keterangan</label>
-                    <input type="text" name="proof_reference" required placeholder="Nomor referensi transfer atau keterangan bayar"
+                    <input type="text" name="proof_reference" required placeholder="Nomor referensi atau catatan pembayaran"
                            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
                 </div>
 

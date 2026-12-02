@@ -5,35 +5,35 @@
 @section('content')
 <div class="bg-white rounded-3xl shadow-sm border border-stone-200/90 overflow-hidden grid grid-cols-1 lg:grid-cols-12"
      x-data="{
-         activeRole: 'student',
+         activeRole: @js($role),
          email: @js(old('email', '')),
          password: '',
          showPassword: false,
          roles: {
              student: {
                  label: 'Siswa',
-                 hint: 'Lihat kartu QR presensi, jadwal kelas hari ini, dan catatan evaluasi dari mentor.',
+                 hint: 'Cek kartu QR, jadwal kelas, dan catatan belajar.',
                  placeholder: 'Masukkan NIS atau email',
                  demoEmail: 'siswa@saungacademy.id',
                  demoPassword: 'SiswaSaung26'
              },
              parent: {
                  label: 'Orang Tua',
-                 hint: 'Pantau kehadiran anak di kelas, kabar kepulangan, dan laporan perkembangan belajar.',
+                 hint: 'Cek kehadiran anak, kabar pulang, dan hasil belajarnya.',
                  placeholder: 'Masukkan email orang tua',
                  demoEmail: 'ortu@saungacademy.id',
                  demoPassword: 'OrtuSaung26'
              },
              mentor: {
                  label: 'Mentor',
-                 hint: 'Kelola sesi mengajar, presensi peserta didik, dan catatan pemahaman materi.',
+                 hint: 'Atur jadwal, presensi, dan catatan belajar siswa.',
                  placeholder: 'Masukkan email mentor',
                  demoEmail: 'mentor@saungacademy.id',
                  demoPassword: 'MentorSaung26'
              },
              admin: {
                  label: 'Admin',
-                 hint: 'Atur jadwal kelas, cetak kartu QR siswa, dan rekap kehadiran bulanan.',
+                 hint: 'Kelola kelas, kartu QR, dan laporan kehadiran.',
                  placeholder: 'Masukkan email admin',
                  demoEmail: 'admin@saungacademy.id',
                  demoPassword: 'AdminSaung26'
@@ -62,7 +62,7 @@
             </div>
 
             <h1 class="text-2xl font-bold leading-snug mt-8">
-                Satu pintu untuk jadwal kelas, presensi, dan catatan belajar.
+                Masuk untuk melihat jadwal, presensi, dan catatan belajar.
             </h1>
             <p class="text-sm text-emerald-100/90 mt-3 leading-relaxed" x-text="roles[activeRole].hint"></p>
         </div>
@@ -144,12 +144,15 @@
                         required
                         autocomplete="current-password"
                         placeholder="Masukkan kata sandi"
-                        class="w-full px-3.5 py-2.5 pr-16 rounded-xl border border-stone-300 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600"
+                        class="w-full px-3.5 py-2.5 pr-12 rounded-xl border border-stone-300 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600"
                     >
                     <button type="button"
                             @click="showPassword = !showPassword"
-                            class="absolute inset-y-0 right-3 text-xs font-medium text-slate-500 hover:text-slate-800 cursor-pointer"
-                            x-text="showPassword ? 'Sembunyikan' : 'Lihat'">
+                            :aria-label="showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'"
+                            :title="showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'"
+                            class="absolute inset-y-0 right-3 flex items-center text-slate-400 hover:text-slate-600 transition cursor-pointer">
+                        <svg x-show="!showPassword" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M2.036 12.322a1 1 0 010-.644C3.423 7.51 7.364 4.5 12 4.5s8.577 3.01 9.964 7.178a1 1 0 010 .644C20.577 16.49 16.636 19.5 12 19.5s-8.577-3.01-9.964-7.178Z"/><circle cx="12" cy="12" r="3" stroke-width="1.8"/></svg>
+                        <svg x-show="showPassword" x-cloak class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m3 3 18 18M10.584 10.587a2 2 0 002.828 2.828M9.88 5.09A10.7 10.7 0 0112 4.875c4.636 0 8.577 3.01 9.964 7.178a1 1 0 01-.06.77 10.9 10.9 0 01-3.04 3.98M6.228 6.23a10.9 10.9 0 00-4.192 5.448 1 1 0 000 .644 10.9 10.9 0 004.193 5.448A10.7 10.7 0 0012 19.125c.74 0 1.45-.075 2.13-.218"/></svg>
                     </button>
                 </div>
             </div>
@@ -171,6 +174,10 @@
                     class="w-full py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm transition cursor-pointer">
                 Masuk
             </button>
+            <p class="pt-1 text-center text-xs text-slate-500">
+                Belum punya akun?
+                <a :href="'{{ route('register') }}?role=' + (activeRole === 'admin' ? 'student' : activeRole)" class="font-semibold text-emerald-700 hover:text-emerald-800">Daftar sekarang</a>
+            </p>
         </form>
     </div>
 </div>

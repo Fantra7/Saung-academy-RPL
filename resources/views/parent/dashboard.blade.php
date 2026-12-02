@@ -94,6 +94,19 @@
 
     {{-- Main Content --}}
     <main class="max-w-4xl mx-auto px-4 pt-4 pb-24 md:pb-10 space-y-5">
+        @if (session('success'))
+            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-sm text-emerald-800" role="status">{{ session('success') }}</div>
+        @endif
+
+        <div class="rounded-3xl bg-gradient-to-r from-emerald-800 to-emerald-600 p-4 sm:p-5 text-white flex items-center justify-between gap-4 overflow-hidden">
+            <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-emerald-100">Portal Orang Tua</p>
+                <h1 class="mt-1 text-lg sm:text-xl font-extrabold">Pantau belajar Ananda dengan tenang.</h1>
+                <a href="{{ route('profile.edit') }}" class="mt-2 inline-flex text-xs font-semibold text-white underline decoration-white/50 underline-offset-4">Profil &amp; Foto</a>
+            </div>
+            <img src="{{ asset('images/saung-learning-progress.svg') }}" alt="" class="hidden sm:block w-32 rounded-2xl">
+        </div>
+
         {{-- PWA Install Banner --}}
         <div x-show="canInstall" x-cloak
              class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 flex items-center justify-between gap-3">
@@ -134,7 +147,7 @@
         <template x-if="students.length === 0">
             <div class="bg-white rounded-3xl border border-slate-200 p-8 text-center">
                 <p class="font-bold text-slate-900">Belum Ada Data Anak Terhubung</p>
-                <p class="text-sm text-slate-500 mt-1">Silakan hubungi Admin Saung Academy untuk menghubungkan akun Anda dengan profil siswa.</p>
+                <p class="text-sm text-slate-500 mt-1">Akun ini belum terhubung dengan profil siswa. Hubungi Admin untuk bantuan.</p>
             </div>
         </template>
 
@@ -221,7 +234,7 @@
                                 </template>
                                 <template x-if="!currentStudent.live_status.next_schedule">
                                     <div class="mt-4 p-3.5 rounded-2xl bg-white/10 text-xs text-white/80">
-                                        Belum ada jadwal sesi kelas mendatang yang tercatat.
+                                        Belum ada jadwal kelas yang akan datang.
                                     </div>
                                 </template>
                             </div>
@@ -348,7 +361,7 @@
                         <div class="divide-y divide-slate-100">
                             <template x-if="currentStudent.transcript_notes.length === 0">
                                 <div class="p-8 text-center text-sm text-slate-500">
-                                    Belum ada catatan capaian dari mentor untuk siswa ini.
+                                    Mentor belum membagikan catatan belajar untuk siswa ini.
                                 </div>
                             </template>
 
@@ -414,7 +427,7 @@
                         <div class="divide-y divide-slate-100">
                             <template x-if="currentStudent.history.length === 0">
                                 <div class="p-6 text-center text-xs text-slate-500">
-                                    Belum ada riwayat kehadiran pertemuan.
+                                    Belum ada riwayat presensi.
                                 </div>
                             </template>
 
@@ -503,13 +516,18 @@
         <section x-show="activeTab === 'profile'" x-cloak class="space-y-4">
             <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-xs">
                 <div class="flex items-center gap-3.5">
-                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 font-bold text-lg flex items-center justify-center">
-                        {{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 2)) }}
-                    </div>
+                    @if (auth()->user()->avatar_url)
+                        <img src="{{ auth()->user()->avatar_url }}" alt="Foto profil {{ auth()->user()->name }}" class="w-12 h-12 rounded-full object-cover shrink-0">
+                    @else
+                        <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 font-bold text-lg flex items-center justify-center shrink-0">
+                            {{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 2)) }}
+                        </div>
+                    @endif
                     <div>
                         <h2 class="font-bold text-slate-900">{{ $guardian?->full_name ?? auth()->user()->name }}</h2>
                         <p class="text-xs text-slate-500">{{ $guardian?->relationship ?? 'Wali' }} &bull; {{ $guardian?->phone ?? auth()->user()->phone }}</p>
                         <p class="text-xs text-slate-400">{{ auth()->user()->email }}</p>
+                        <a href="{{ route('profile.edit') }}" class="inline-block mt-1 text-xs font-semibold text-emerald-700 hover:text-emerald-800">Profil &amp; Foto</a>
                     </div>
                 </div>
             </div>
@@ -549,6 +567,19 @@
             </form>
         </section>
     </main>
+
+    <footer class="no-print border-t border-slate-200 bg-white py-4 mb-16 md:mb-0">
+        <div class="max-w-4xl mx-auto px-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-500">
+            <nav class="flex flex-wrap items-center gap-x-4 gap-y-2 font-semibold">
+                <a href="{{ route('parent.dashboard') }}" class="hover:text-emerald-700">Dashboard</a>
+                <a href="{{ route('profile.edit') }}" class="hover:text-emerald-700">Profil &amp; Foto</a>
+                <a href="{{ route('home') }}" class="hover:text-emerald-700">Beranda Utama</a>
+            </nav>
+            <div x-data="{ date: '', time: '', updateClock() { const now = new Date(); this.date = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' }).format(now); this.time = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(now); } }" x-init="updateClock(); setInterval(() => updateClock(), 1000)" class="sm:text-right">
+                <span x-text="date"></span> &bull; <span x-text="time"></span> WIB
+            </div>
+        </div>
+    </footer>
 
     {{-- Mobile Bottom Navigation Bar --}}
     <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200">

@@ -2,7 +2,7 @@
 
 @section('title', 'Edit Siswa')
 @section('header', 'Edit Data Siswa')
-@section('subheader', 'Perbarui profil siswa, relasi orang tua, dan kelola riwayat kartu QR')
+@section('subheader', 'Perbarui data siswa, orang tua/wali, dan kartu QR')
 
 @section('content')
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -122,7 +122,7 @@
                     <p class="font-mono text-[11px] text-slate-600 break-all">{{ $card->qr_code }}</p>
                 </div>
             @empty
-                <p class="text-xs text-slate-500">Belum ada kartu diterbitkan.</p>
+                <p class="text-xs text-slate-500">Belum ada kartu QR untuk siswa ini.</p>
             @endforelse
         </div>
     </div>

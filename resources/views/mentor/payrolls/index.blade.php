@@ -105,7 +105,7 @@
                 </div>
             @empty
                 <div class="p-8 text-center text-sm text-slate-500">
-                    Belum ada slip gaji yang diterbitkan untuk akun Anda.
+                    Belum ada slip honor untuk akun ini.
                 </div>
             @endforelse
         </div>

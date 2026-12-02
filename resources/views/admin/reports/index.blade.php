@@ -2,7 +2,7 @@
 
 @section('title', 'Laporan & Rekap')
 @section('header', 'Laporan & Rekap Akademik')
-@section('subheader', 'Statistik kehadiran per kelas, rekap per siswa, dan pemantauan rekomendasi remedial')
+@section('subheader', 'Lihat kehadiran tiap kelas, rekap siswa, dan saran belajar')
 
 @section('content')
 <style>

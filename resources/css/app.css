@@ -13,7 +13,40 @@
     display: none !important;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+    button:not(:disabled):not(.no-print),
+    input[type='submit']:not(:disabled):not(.no-print),
+    a[class*='rounded'][class*='bg-']:not(.no-print),
+    a[class*='rounded'][class*='border']:not(.no-print) {
+        transition: all 200ms ease-out;
+    }
+
+    button:not(:disabled):not(.no-print):hover,
+    input[type='submit']:not(:disabled):not(.no-print):hover,
+    a[class*='rounded'][class*='bg-']:not(.no-print):hover,
+    a[class*='rounded'][class*='border']:not(.no-print):hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgb(15 23 42 / 0.10);
+    }
+
+    button:not(:disabled):not(.no-print):active,
+    input[type='submit']:not(:disabled):not(.no-print):active,
+    a[class*='rounded'][class*='bg-']:not(.no-print):active,
+    a[class*='rounded'][class*='border']:not(.no-print):active {
+        transform: translateY(0) scale(0.98);
+    }
+}
+
 @media print {
+    button,
+    input[type='submit'],
+    a[class*='rounded'][class*='bg-'],
+    a[class*='rounded'][class*='border'] {
+        transition: none !important;
+        transform: none !important;
+        box-shadow: none !important;
+    }
+
     .no-print {
         display: none !important;
     }
