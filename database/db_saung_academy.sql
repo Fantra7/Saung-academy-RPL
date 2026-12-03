@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict KyTi2xUMw6Du7vNbUMJzO1I0ulcDOyJ7vGgKyjeZyCDb7QEO25yWej2AfJEsFCs
+\restrict brkp9EmPfKlxgvPRSWf0vYHOS1fPuBz6Gr602v8eJhhWHZA0sq1Df06crxlOjqn
 
 -- Dumped from database version 18.7
 -- Dumped by pg_dump version 18.7
@@ -235,7 +235,7 @@ ALTER SEQUENCE public.failed_jobs_id_seq OWNED BY public.failed_jobs.id;
 
 CREATE TABLE public.guardians (
     id bigint NOT NULL,
-    user_id bigint NOT NULL,
+    user_id bigint,
     full_name character varying(255) NOT NULL,
     phone character varying(255) NOT NULL,
     relationship character varying(255) NOT NULL,
@@ -412,7 +412,8 @@ CREATE TABLE public.mentors (
     bio text,
     created_at timestamp(0) without time zone,
     updated_at timestamp(0) without time zone,
-    deleted_at timestamp(0) without time zone
+    deleted_at timestamp(0) without time zone,
+    education character varying(255)
 );
 
 
@@ -665,7 +666,8 @@ CREATE TABLE public.students (
     created_at timestamp(0) without time zone,
     updated_at timestamp(0) without time zone,
     deleted_at timestamp(0) without time zone,
-    user_id bigint
+    user_id bigint,
+    school_name character varying(255)
 );
 
 
@@ -892,7 +894,7 @@ ALTER TABLE ONLY public.users ALTER COLUMN id SET DEFAULT nextval('public.users_
 --
 
 COPY public.attendances (id, student_id, class_session_id, id_card_id, check_in_at, check_out_at, scan_method, status, created_at, updated_at, deleted_at) FROM stdin;
-1	1	1	1	2026-11-29 08:55:00	\N	qr_camera	present	2026-11-29 21:16:38	2026-11-29 21:16:38	\N
+1	1	1	1	2026-11-29 08:55:00	2026-12-02 21:23:06	qr_camera	present	2026-11-29 21:16:38	2026-12-02 21:23:06	\N
 \.
 
 
@@ -917,9 +919,9 @@ COPY public.cache_locks (key, owner, expiration) FROM stdin;
 --
 
 COPY public.class_sessions (id, course_id, mentor_id, session_date, start_time, end_time, topic, status, created_at, updated_at, deleted_at) FROM stdin;
-1	1	1	2026-11-29	09:00:00	10:30:00	Pecahan dan Desimal - Latihan Soal	ongoing	2026-11-29 21:16:38	2026-11-29 21:16:38	\N
-3	3	2	2026-11-29	13:00:00	15:00:00	HTML & CSS Layouting - Flexbox	scheduled	2026-11-29 21:16:38	2026-11-29 21:16:38	\N
 2	2	1	2026-11-29	11:00:00	12:30:00	Daily Conversation - At the Restaurant	completed	2026-11-29 21:16:38	2026-11-29 21:57:56	\N
+1	1	1	2026-11-29	09:00:00	10:30:00	Pecahan dan Desimal - Latihan Soal	completed	2026-11-29 21:16:38	2026-12-02 21:23:07	\N
+3	3	2	2026-11-29	13:00:00	15:00:00	HTML & CSS Layouting - Flexbox	completed	2026-11-29 21:16:38	2026-12-02 21:23:07	\N
 \.
 
 
@@ -1007,9 +1009,9 @@ COPY public.mentor_payrolls (id, slip_code, mentor_id, period_label, total_sessi
 -- Data for Name: mentors; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-COPY public.mentors (id, user_id, full_name, specialty, phone, bio, created_at, updated_at, deleted_at) FROM stdin;
-1	2	Budi Santoso, S.Pd.	Matematika & Logika	081300000001	Pengajar Matematika berpengalaman 10 tahun, spesialis olimpiade.	2026-11-29 21:16:38	2026-11-29 21:16:38	\N
-2	3	Siti Rahma, S.Kom.	Komputer & Coding	081300000002	Software Engineer dan pengajar coding untuk anak-anak dan remaja.	2026-11-29 21:16:38	2026-11-29 21:16:38	\N
+COPY public.mentors (id, user_id, full_name, specialty, phone, bio, created_at, updated_at, deleted_at, education) FROM stdin;
+1	2	Budi Santoso, S.Pd.	Matematika & Logika	081300000001	Pengajar Matematika berpengalaman 10 tahun, spesialis olimpiade.	2026-11-29 21:16:38	2026-11-29 21:16:38	\N	\N
+2	3	Siti Rahma, S.Kom.	Komputer & Coding	081300000002	Software Engineer dan pengajar coding untuk anak-anak dan remaja.	2026-11-29 21:16:38	2026-11-29 21:16:38	\N	\N
 \.
 
 
@@ -1036,6 +1038,7 @@ COPY public.migrations (id, migration, batch) FROM stdin;
 16	2026_11_30_000001_add_student_role_and_user_id_to_students	3
 17	2026_11_30_000002_create_payments_table	4
 18	2026_11_30_000003_create_mentor_payrolls_table	4
+19	2026_12_02_000001_add_signup_details_to_students_and_mentors	5
 \.
 
 
@@ -1046,6 +1049,8 @@ COPY public.migrations (id, migration, batch) FROM stdin;
 COPY public.notifications (id, guardian_id, student_id, class_session_id, type, title, message, is_read, sent_at, created_at, updated_at, deleted_at) FROM stdin;
 2	1	1	\N	info	Selamat Datang di Saung Academy 🎓	Halo Pak Hendra, terima kasih telah mendaftarkan putra Anda di Saung Academy. Pantau kehadiran anak Anda secara real-time melalui aplikasi ini.	t	2026-11-22 21:16:38	2026-11-29 21:16:38	2026-11-29 21:16:38	\N
 1	1	1	1	check_in	Fauzan sudah hadir ✅	Ahmad Fauzan Wijaya telah check-in di kelas Matematika SD Kelas 5 pada pukul 08:55 WIB.	t	2026-11-29 08:55:00	2026-11-29 21:16:38	2026-11-29 21:31:30	\N
+3	1	1	1	check_out	Kelas Selesai — Ananda Siap Dijemput	Sesi Matematika SD Kelas 5 untuk Ahmad Fauzan Wijaya telah berakhir pada pukul 10:30 WIB. Ananda sudah siap dijemput.	f	2026-12-02 21:23:06	2026-12-02 21:23:07	2026-12-02 21:23:07	\N
+4	2	3	3	check_out	Kelas Selesai — Ananda Siap Dijemput	Sesi Web Development SMK untuk Rizky Aditya Pratama telah berakhir pada pukul 15:00 WIB. Ananda sudah siap dijemput.	f	2026-12-02 21:23:07	2026-12-02 21:23:07	2026-12-02 21:23:07	\N
 \.
 
 
@@ -1084,9 +1089,9 @@ COPY public.session_notes (id, class_session_id, student_id, mentor_id, materi_d
 --
 
 COPY public.sessions (id, user_id, ip_address, user_agent, payload, last_activity) FROM stdin;
-9qN6dNr0QkQ7tbYV2QsAvklVG2R0oBgQk9lJ8QHR	1	127.0.0.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36	eyJfdG9rZW4iOiJDaTlDdlpDTWsxazQxRFVsOElBSUU0cm5hV05EUkZGVHFJbXV2b3UyIiwiX2ZsYXNoIjp7Im5ldyI6W10sIm9sZCI6W119LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDBcL2FkbWluXC9yZXBvcnRzIiwicm91dGUiOiJhZG1pbi5yZXBvcnRzLmluZGV4In0sImxvZ2luX3dlYl81OWJhMzZhZGRjMmIyZjk0MDE1ODBmMDE0YzdmNThlYTRlMzA5ODlkIjoxLCJwYXNzd29yZF9oYXNoX3dlYiI6ImZkZWY5N2JhYjczMjI1MGFiMDI1MzM4ODZiYWQ5ZWEwZGViNDA3ZTM5MTMwYjAxMWE5NWYyNzAyMmU2YjJmMDcifQ==	1796036513
-5m3exa9xIP8v22tiiLnR1A8hpaoTNgj27CidsodL	1	127.0.0.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.148.0 Chrome/150.0.7871.250 Electron/43.8.10 Safari/537.36	eyJfdG9rZW4iOiJvamc0TEJEMzNSNVJTQ2NLbFU2SWFFU3pDSkxjMjJIQm9OUE1CVlA4IiwiX2ZsYXNoIjp7Im5ldyI6W10sIm9sZCI6W119LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDBcL2FkbWluXC9wYXltZW50cz9zdGF0dXM9cGFpZCIsInJvdXRlIjoiYWRtaW4ucGF5bWVudHMuaW5kZXgifSwibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiOjEsInBhc3N3b3JkX2hhc2hfd2ViIjoiZmRlZjk3YmFiNzMyMjUwYWIwMjUzMzg4NmJhZDllYTBkZWI0MDdlMzkxMzBiMDExYTk1ZjI3MDIyZTZiMmYwNyJ9	1796037678
-zEKO65pTUC0kBXwYXwUMuMAd7rakbquqdBYTCTUK	\N	127.0.0.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.148.0 Chrome/150.0.7871.250 Electron/43.8.10 Safari/537.36	eyJfdG9rZW4iOiJpVjhFSUZhNkZlMHF2QjEwQ3pUVVl4cGZFS2wyRjlHTXo4ZkYxeFJBIiwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cLzEyNy4wLjAuMTo4MDAwIiwicm91dGUiOiJob21lIn0sIl9mbGFzaCI6eyJvbGQiOltdLCJuZXciOltdfX0=	1796038527
+74g0bwMJFUr7zYfnFUIF6dv0jWhw3MsDKzkYLUa6	1	127.0.0.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0	eyJfdG9rZW4iOiJiTnFzVkJ2eVV6eDVMQXFwa092dWhySmJBRXJCRmdOM1dlcWlicGxaIiwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cLzEyNy4wLjAuMTo4MDAwXC9hZG1pblwvY291cnNlcyIsInJvdXRlIjoiYWRtaW4uY291cnNlcy5pbmRleCJ9LCJfZmxhc2giOnsib2xkIjpbXSwibmV3IjpbXX0sImxvZ2luX3dlYl81OWJhMzZhZGRjMmIyZjk0MDE1ODBmMDE0YzdmNThlYTRlMzA5ODlkIjoxLCJwYXNzd29yZF9oYXNoX3dlYiI6IjU2NTJmZjliM2UzMzBhYzA0OTQ4YTAxYzYwOTA1ZDQ4ZDU5OTExY2MyM2RlOTMxZjQ1N2U5MzMxZjY0NzU5NjQifQ==	1796272215
+i61qg0J5ZwOB8NU9yFjj4tqJ7ihuQIE93IHwTs4V	2	127.0.0.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36	eyJfdG9rZW4iOiJDdUQzTW9yazkzekxaRmJkMTdqQ2ExMUgza0NTVUQ3bjlNcjlBdXdTIiwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cLzEyNy4wLjAuMTo4MDAwXC9zY2FubmVyIiwicm91dGUiOiJzY2FubmVyLmluZGV4In0sIl9mbGFzaCI6eyJvbGQiOltdLCJuZXciOltdfSwibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiOjIsInBhc3N3b3JkX2hhc2hfd2ViIjoiZTYwOGE2ZGFiY2I3YmRiZGQxMWUxNGEwYmRkMzNiYTVkZDliMjZlYjVkOWM5MzZhOGE1NzhiOTNjNGRmOWEwZCJ9	1796273121
+7iwS7BJ0uEPxs4QCdL3r22bhpeNr0XHuy2nwxcVx	\N	127.0.0.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36	eyJfdG9rZW4iOiJkT3E4cTRoRFVESkNJZTJsOXNKVk9kUTRuamlGbFhxbkZaa1lJYzFDIiwiX2ZsYXNoIjp7Im5ldyI6W10sIm9sZCI6W119LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDBcL2xvZ2luIiwicm91dGUiOiJsb2dpbiJ9fQ==	1796272076
 \.
 
 
@@ -1106,10 +1111,10 @@ COPY public.student_guardian (id, student_id, guardian_id, is_primary, created_a
 -- Data for Name: students; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-COPY public.students (id, nis, full_name, nickname, education_level, grade, status, photo, created_at, updated_at, deleted_at, user_id) FROM stdin;
-1	2026001	Ahmad Fauzan Wijaya	Fauzan	SD	5	active	\N	2026-11-29 21:16:38	2026-11-30 09:18:41	\N	7
-2	2026002	Nabila Putri Wijaya	Nabila	SMP	8	active	\N	2026-11-29 21:16:38	2026-11-30 09:18:41	\N	8
-3	2026003	Rizky Aditya Pratama	Rizky	SMA/SMK	11	active	\N	2026-11-29 21:16:38	2026-11-30 09:18:42	\N	9
+COPY public.students (id, nis, full_name, nickname, education_level, grade, status, photo, created_at, updated_at, deleted_at, user_id, school_name) FROM stdin;
+1	2026001	Ahmad Fauzan Wijaya	Fauzan	SD	5	active	\N	2026-11-29 21:16:38	2026-11-30 09:18:41	\N	7	\N
+2	2026002	Nabila Putri Wijaya	Nabila	SMP	8	active	\N	2026-11-29 21:16:38	2026-11-30 09:18:41	\N	8	\N
+3	2026003	Rizky Aditya Pratama	Rizky	SMA/SMK	11	active	\N	2026-11-29 21:16:38	2026-11-30 09:18:42	\N	9	\N
 \.
 
 
@@ -1129,14 +1134,14 @@ COPY public.subjects (id, name, description, created_at, updated_at, deleted_at)
 --
 
 COPY public.users (id, name, email, email_verified_at, password, role, phone, avatar, remember_token, created_at, updated_at, deleted_at) FROM stdin;
+1	Admin Saung	admin@saungacademy.id	2026-11-29 21:16:37	$2y$12$0qFQO14pUqWOaLiPHh//J.sB9DG35dJXwlwFksdX0Y1Xfwshnh1RS	admin	081200000001	\N	dffq1IXpUiVJhyF1lh2hZCPGTXHlzjtVTkCTjAeYldHpi1FwPBDSyzh6BHsf	2026-11-29 21:16:37	2026-11-30 17:37:41	\N
+7	Ahmad Fauzan Wijaya	siswa@saungacademy.id	\N	$2y$12$pV.jnO9Lc1PhjXJAj3/MSOixHfvDhzFY5JJ1CcjUk8G2Io3pKpoB.	student	\N	\N	0ePhQG7Wo3ZAmwyJbnxFBMZanTDuO0sxr3pKMNDuwRB7Ul8QOQbj29LU2u55	2026-11-30 09:18:41	2026-11-30 17:37:42	\N
 3	Bu Siti Rahma	mentor2@saungacademy.id	2026-11-29 21:16:37	$2y$12$bjiKBcc.HasYOfMu9.I/f.Sy9WvCimCTjtBU1Q4lzoJANJurCo8k6	mentor	081300000002	\N	\N	2026-11-29 21:16:38	2026-11-30 17:37:41	\N
 4	Hendra Wijaya	ortu@saungacademy.id	2026-11-29 21:16:38	$2y$12$xCtC1.d4qNOLLLy68DsZZ.keRNuRQ/QaThBvANOiiJ2uxQAvAUX7.	parent	081400000001	\N	\N	2026-11-29 21:16:38	2026-11-30 17:37:41	\N
 5	Rina Marlina	ortu2@saungacademy.id	2026-11-29 21:16:38	$2y$12$9rK1a6IYF9QDpQkU8r43w.yRxAHiNG2s3eUCVEyFSRDLD7vVbTLT6	parent	081400000002	\N	\N	2026-11-29 21:16:38	2026-11-30 17:37:41	\N
 8	Nabila Putri Wijaya	2026002@saungacademy.id	\N	$2y$12$7mJ4J73sVoTBgshmK/nWoeuv.AtL9Z2CdQjz4FqRelFrQq5d.r47S	student	\N	\N	\N	2026-11-30 09:18:41	2026-11-30 17:37:42	\N
 9	Rizky Aditya Pratama	2026003@saungacademy.id	\N	$2y$12$sIM3AK4/s2RIURdGvggoC.TfU9WLwLKGe7ZP0lvg9PwpVkmCvaZTy	student	\N	\N	\N	2026-11-30 09:18:42	2026-11-30 17:37:42	\N
-2	Pak Budi Santoso	mentor@saungacademy.id	2026-11-29 21:16:37	$2y$12$TMeqUEzjiANAbojRWpTn..Pykzu0Hjs00luNxqm1w03Em2fryS0C.	mentor	081300000001	\N	RHWNt02u5wO2MqY5NsY9N1NO5LWfmt9QHS2oXSSSwkDyfLwpbV1koVFrAT0D	2026-11-29 21:16:37	2026-11-30 17:37:42	\N
-7	Ahmad Fauzan Wijaya	siswa@saungacademy.id	\N	$2y$12$pV.jnO9Lc1PhjXJAj3/MSOixHfvDhzFY5JJ1CcjUk8G2Io3pKpoB.	student	\N	\N	6PUt2unjqdc2K993Srq1P4MONSbZ7AhyZKcV0tpknQVlTD7W036D4Ua3CIxQ	2026-11-30 09:18:41	2026-11-30 17:37:42	\N
-1	Admin Saung	admin@saungacademy.id	2026-11-29 21:16:37	$2y$12$0qFQO14pUqWOaLiPHh//J.sB9DG35dJXwlwFksdX0Y1Xfwshnh1RS	admin	081200000001	\N	MmmMD3yz8mg01FqHnafNGHbK7jkoYX8umEQHrlEFNtBSw9KiTF4YLfO71Wgf	2026-11-29 21:16:37	2026-11-30 17:37:41	\N
+2	Pak Budi Santoso	mentor@saungacademy.id	2026-11-29 21:16:37	$2y$12$TMeqUEzjiANAbojRWpTn..Pykzu0Hjs00luNxqm1w03Em2fryS0C.	mentor	081300000001	\N	db5rNdFqWevBICVmc6h8WH1ucAtVEae98634BsUMaqZfIEbMtIGFJ908oxPa	2026-11-29 21:16:37	2026-11-30 17:37:42	\N
 \.
 
 
@@ -1214,14 +1219,14 @@ SELECT pg_catalog.setval('public.mentors_id_seq', 2, true);
 -- Name: migrations_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.migrations_id_seq', 18, true);
+SELECT pg_catalog.setval('public.migrations_id_seq', 19, true);
 
 
 --
 -- Name: notifications_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.notifications_id_seq', 2, true);
+SELECT pg_catalog.setval('public.notifications_id_seq', 4, true);
 
 
 --
@@ -1800,5 +1805,5 @@ ALTER TABLE ONLY public.students
 -- PostgreSQL database dump complete
 --
 
-\unrestrict KyTi2xUMw6Du7vNbUMJzO1I0ulcDOyJ7vGgKyjeZyCDb7QEO25yWej2AfJEsFCs
+\unrestrict brkp9EmPfKlxgvPRSWf0vYHOS1fPuBz6Gr602v8eJhhWHZA0sq1Df06crxlOjqn
 
