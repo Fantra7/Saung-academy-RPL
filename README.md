@@ -1,6 +1,6 @@
 # Saung Academy — Sistem Manajemen Bimbingan Belajar, Absensi QR & Pemantauan Orang Tua
 
-**Saung Academy** adalah aplikasi berbasis web dan *Progressive Web App* (PWA) untuk mengelola operasional bimbingan belajar mulai dari jenjang TK/SD, SMP, hingga SMA/SMK. Aplikasi ini menghubungkan **Admin**, **Mentor**, **Orang Tua/Wali**, dan **Siswa** dalam satu sistem—mencakup pendaftaran mandiri, absensi berbasis Kartu ID QR, catatan belajar harian, pembayaran tagihan kelas, hingga penggajian mentor.
+**Saung Academy** adalah aplikasi berbasis web dan *Progressive Web App* (PWA) untuk mengelola operasional bimbingan belajar mulai dari jenjang TK/SD, SMP, hingga SMA/SMK. Aplikasi ini menghubungkan **Admin**, **Mentor**, **Orang Tua/Wali**, dan **Siswa** dalam satu sistem mencakup pendaftaran mandiri, absensi berbasis Kartu ID QR, catatan belajar harian, pembayaran tagihan kelas, hingga penggajian mentor.
 
 Dikembangkan oleh **Tim Zingiber** untuk memenuhi kebutuhan sistem informasi akademik dan dokumentasi *Software Requirements Specification* (SRS) Rekayasa Perangkat Lunak.
 
